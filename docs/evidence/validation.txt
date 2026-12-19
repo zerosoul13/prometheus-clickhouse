@@ -1,0 +1,98 @@
+# Static validation evidence
+Generated: 2026-12-19T22:43:31Z
+
+## Tool versions
+- Python: Python 3.13.5
+- promtool: promtool, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939)
+- kubectl: Client Version: v1.31.1
+- kubeconform: v0.8.0
+
+## Python compilation
+OK: scripts, bench, and tests compile
+
+## Shell syntax
+OK: 9 shell scripts pass bash -n
+
+## Unit tests
+test_generator_bench_series_count_matches_contract (test_bench.MetricParsingTests.test_generator_bench_series_count_matches_contract) ... ok
+test_generator_live_series_count_matches_gauge (test_bench.MetricParsingTests.test_generator_live_series_count_matches_gauge) ... ok
+test_parse_text_sums_labeled_metrics (test_bench.MetricParsingTests.test_parse_text_sums_labeled_metrics) ... ok
+test_vector_and_matrix_map_conversion (test_bench.MetricParsingTests.test_vector_and_matrix_map_conversion) ... ok
+test_percentiles_and_summary (test_bench.PercentileTests.test_percentiles_and_summary) ... ok
+test_expected_scenarios_and_budgets (test_bench.ScenarioConfigTests.test_expected_scenarios_and_budgets) ... ok
+test_query_mix_has_instant_and_range (test_bench.ScenarioConfigTests.test_query_mix_has_instant_and_range) ... ok
+test_extract_zip_preserves_executable_mode (test_bootstrap.ZipExtractionTests.test_extract_zip_preserves_executable_mode) ... ok
+test_extract_zip_rejects_parent_traversal (test_bootstrap.ZipExtractionTests.test_extract_zip_rejects_parent_traversal) ... ok
+test_equal_vectors_pass (test_golden.CompareInstantTests.test_equal_vectors_pass) ... ok
+test_missing_and_extra_series_fail (test_golden.CompareInstantTests.test_missing_and_extra_series_fail) ... ok
+test_value_tolerance (test_golden.CompareInstantTests.test_value_tolerance) ... ok
+test_wrong_result_type_raises (test_golden.CompareInstantTests.test_wrong_result_type_raises) ... ok
+test_equal_matrices_pass (test_golden.CompareRangeTests.test_equal_matrices_pass) ... ok
+test_point_count_mismatch_fails (test_golden.CompareRangeTests.test_point_count_mismatch_fails) ... ok
+test_timestamp_drift_fails (test_golden.CompareRangeTests.test_timestamp_drift_fails) ... ok
+test_value_difference_fails (test_golden.CompareRangeTests.test_value_difference_fails) ... ok
+test_dataset_is_deterministic_for_same_inputs (test_golden.DatasetTests.test_dataset_is_deterministic_for_same_inputs) ... ok
+test_dataset_shape_and_labels (test_golden.DatasetTests.test_dataset_shape_and_labels) ... ok
+test_case_file_covers_required_promql_features (test_golden.GoldenCasesTests.test_case_file_covers_required_promql_features) ... ok
+test_decode_read_response (test_prompb.ProtobufTests.test_decode_read_response) ... ok
+test_read_request_fields (test_prompb.ProtobufTests.test_read_request_fields) ... ok
+test_write_request_contains_labels_and_samples (test_prompb.ProtobufTests.test_write_request_contains_labels_and_samples) ... ok
+test_decompress_backreference_copy (test_prompb.SnappyTests.test_decompress_backreference_copy) ... ok
+test_decompress_rejects_wrong_length (test_prompb.SnappyTests.test_decompress_rejects_wrong_length) ... ok
+test_known_literal_block (test_prompb.SnappyTests.test_known_literal_block) ... ok
+test_roundtrip_varied_lengths (test_prompb.SnappyTests.test_roundtrip_varied_lengths) ... ok
+test_negative_uses_64_bit_complement (test_prompb.VarintTests.test_negative_uses_64_bit_complement) ... ok
+test_roundtrip_values (test_prompb.VarintTests.test_roundtrip_values) ... ok
+test_deployment_config_copies_match_sources (test_repo_integrity.ConfigSyncTests.test_deployment_config_copies_match_sources) ... ok
+test_kustomization_references_existing_files (test_repo_integrity.ConfigSyncTests.test_kustomization_references_existing_files) ... ok
+test_relative_markdown_links_resolve (test_repo_integrity.DocumentationTests.test_relative_markdown_links_resolve) ... ok
+test_dashboards_have_expected_panels_and_datasources (test_repo_integrity.GrafanaProvisioningTests.test_dashboards_have_expected_panels_and_datasources) ... ok
+test_datasources_use_environment_variables (test_repo_integrity.GrafanaProvisioningTests.test_datasources_use_environment_variables) ... ok
+test_env_example_contains_placeholders_only (test_repo_integrity.SecretAndHygieneTests.test_env_example_contains_placeholders_only) ... ok
+test_gitignore_covers_local_state (test_repo_integrity.SecretAndHygieneTests.test_gitignore_covers_local_state) ... ok
+test_no_secret_patterns_or_local_secrets_in_repository (test_repo_integrity.SecretAndHygieneTests.test_no_secret_patterns_or_local_secrets_in_repository) ... ok
+test_no_workspace_or_tmp_absolute_paths (test_repo_integrity.SecretAndHygieneTests.test_no_workspace_or_tmp_absolute_paths) ... ok
+test_shell_scripts_have_bash_shebangs (test_repo_integrity.SecretAndHygieneTests.test_shell_scripts_have_bash_shebangs) ... ok
+test_compose_images_are_pinned_and_known (test_repo_integrity.VersionPinningTests.test_compose_images_are_pinned_and_known) ... ok
+test_kubernetes_manifests_pin_known_images (test_repo_integrity.VersionPinningTests.test_kubernetes_manifests_pin_known_images) ... ok
+test_no_latest_tags_in_deployments (test_repo_integrity.VersionPinningTests.test_no_latest_tags_in_deployments) ... ok
+test_versions_digests_are_complete_and_match_refs (test_repo_integrity.VersionPinningTests.test_versions_digests_are_complete_and_match_refs) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.246s
+
+OK
+
+## Prometheus config validation
+Checking prometheus/backend.yml
+ SUCCESS: prometheus/backend.yml is valid prometheus config file syntax
+
+Checking prometheus/writer.yml
+ SUCCESS: prometheus/writer.yml is valid prometheus config file syntax
+
+Checking prometheus/reference.yml
+ SUCCESS: prometheus/reference.yml is valid prometheus config file syntax
+
+Checking compose/prometheus/backend.yml
+ SUCCESS: compose/prometheus/backend.yml is valid prometheus config file syntax
+
+Checking compose/prometheus/writer.yml
+ SUCCESS: compose/prometheus/writer.yml is valid prometheus config file syntax
+
+Checking infrastructure/base/config/prometheus-backend.yml
+ SUCCESS: infrastructure/base/config/prometheus-backend.yml is valid prometheus config file syntax
+
+Checking infrastructure/base/config/prometheus-writer.yml
+ SUCCESS: infrastructure/base/config/prometheus-writer.yml is valid prometheus config file syntax
+
+Checking infrastructure/base/config/prometheus-reference.yml
+ SUCCESS: infrastructure/base/config/prometheus-reference.yml is valid prometheus config file syntax
+
+
+## Kustomize rendering and Kubernetes schema validation
+Rendered talos-local overlay: 23 resources
+Rendered cluster overlay: 23 resources
+Summary: 23 resources found in 1 file - Valid: 23, Invalid: 0, Errors: 0, Skipped: 0
+Summary: 23 resources found in 1 file - Valid: 23, Invalid: 0, Errors: 0, Skipped: 0
+
+**VALIDATION PASSED**

@@ -1,0 +1,188 @@
+{
+  "bridge_commit": "1d006c4f7915da43e31e3873eff63af755552da6",
+  "clickhouse_version": "26.8.70.13",
+  "schemas": {
+    "metrics-nested.sql": {
+      "provision": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "write": {
+        "http_status": 204,
+        "elapsed_ms": 95.27,
+        "body": ""
+      },
+      "rows": [
+        {
+          "timestamp": "2026-12-19 22:15:00",
+          "name": "bridge_spike_total",
+          "tags": [
+            {
+              "key": "service",
+              "value": "api"
+            },
+            {
+              "key": "status",
+              "value": "200"
+            }
+          ],
+          "value": 1.5
+        },
+        {
+          "timestamp": "2026-12-19 22:15:00",
+          "name": "bridge_spike_total",
+          "tags": [
+            {
+              "key": "service",
+              "value": "api"
+            },
+            {
+              "key": "status",
+              "value": "200"
+            }
+          ],
+          "value": 2.5
+        },
+        {
+          "timestamp": "2026-12-19 22:15:01",
+          "name": "bridge_spike_total",
+          "tags": [
+            {
+              "key": "service",
+              "value": "api"
+            },
+            {
+              "key": "status",
+              "value": "200"
+            }
+          ],
+          "value": 3.5
+        }
+      ],
+      "ddl": "CREATE TABLE default.metrics\n(\n    `timestamp` DateTime CODEC(DoubleDelta, ZSTD(1)),\n    `name` String CODEC(ZSTD(1)),\n    `tags.key` Array(String) CODEC(ZSTD(1)),\n    `tags.value` Array(String) CODEC(ZSTD(1)),\n    `value` Float64 CODEC(DoubleDelta, ZSTD(1))\n)\nENGINE = MergeTree\nPRIMARY KEY (name, tags.key, tags.value, timestamp)\nORDER BY (name, tags.key, tags.value, timestamp)\nSETTINGS index_granularity = 8192",
+      "read_by_name": {
+        "http_status": 500,
+        "error": "clickhouse []: (tags map) column tags - needs a slice or any\n",
+        "series": []
+      },
+      "read_by_label": {
+        "http_status": 500,
+        "error": "have no arg for param ? at last 1 positions\n",
+        "series_count": 0
+      }
+    },
+    "metrics-nested-gorilla.sql": {
+      "provision": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "write": {
+        "http_status": 204,
+        "elapsed_ms": 68.2,
+        "body": ""
+      },
+      "rows": [
+        {
+          "timestamp": "2026-12-19 22:15:00",
+          "name": "bridge_spike_total",
+          "tags": [
+            {
+              "key": "service",
+              "value": "api"
+            },
+            {
+              "key": "status",
+              "value": "200"
+            }
+          ],
+          "value": 1.5
+        },
+        {
+          "timestamp": "2026-12-19 22:15:00",
+          "name": "bridge_spike_total",
+          "tags": [
+            {
+              "key": "service",
+              "value": "api"
+            },
+            {
+              "key": "status",
+              "value": "200"
+            }
+          ],
+          "value": 2.5
+        },
+        {
+          "timestamp": "2026-12-19 22:15:01",
+          "name": "bridge_spike_total",
+          "tags": [
+            {
+              "key": "service",
+              "value": "api"
+            },
+            {
+              "key": "status",
+              "value": "200"
+            }
+          ],
+          "value": 3.5
+        }
+      ],
+      "ddl": "CREATE TABLE default.metrics\n(\n    `timestamp` DateTime CODEC(DoubleDelta, ZSTD(1)),\n    `name` String CODEC(ZSTD(1)),\n    `tags.key` Array(LowCardinality(String)) CODEC(ZSTD(1)),\n    `tags.value` Array(LowCardinality(String)) CODEC(ZSTD(1)),\n    `value` Float64 CODEC(Gorilla(8), ZSTD(1))\n)\nENGINE = MergeTree\nPRIMARY KEY (name, tags.key, tags.value, timestamp)\nORDER BY (name, tags.key, tags.value, timestamp)\nSETTINGS index_granularity = 8192",
+      "read_by_name": {
+        "http_status": 500,
+        "error": "clickhouse []: (tags map) column tags - needs a slice or any\n",
+        "series": []
+      },
+      "read_by_label": {
+        "http_status": 500,
+        "error": "have no arg for param ? at last 1 positions\n",
+        "series_count": 0
+      }
+    },
+    "metrics-low-cardinality-names.sql": {
+      "provision": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "write": {
+        "http_status": 500,
+        "elapsed_ms": 2.03,
+        "body": "code: 16, message: No such column tags.key in table default.metrics (3a7ca775-6230-4b1d-bbb3-e7df0c90952e)\n"
+      }
+    },
+    "metrics-low-cardinality-labels.sql": {
+      "provision": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "write": {
+        "http_status": 500,
+        "elapsed_ms": 2.29,
+        "body": "code: 16, message: No such column tags.key in table default.metrics (d50bb6ae-b15f-461c-9133-e5872230644f)\n"
+      }
+    },
+    "metrics-naive.sql": {
+      "provision": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "write": {
+        "http_status": 500,
+        "elapsed_ms": 2.57,
+        "body": "code: 16, message: No such column tags.key in table default.metrics (7e0b9620-a9a8-4739-8713-cc50288fe343)\n"
+      }
+    },
+    "metrics-split.sql": {
+      "provision": {
+        "exit_code": 0,
+        "stderr": "{\"level\":\"error\",\"error\":\"code: 62, message: Syntax error (Multi-statements are not allowed): failed at position 221 (end of query) (line 5, col 62): ;\\n\\nCREATE TABLE IF NOT EXISTS labels (\\n  fingerprint UInt64,\\n  labels Nested (\\n    key LowCardinality(String),\\n    value LowCardinality(String)\\n  ) CODEC(ZSTD)\\n) ENGINE...\",\"time\":\"2026-12-19T22:17:36Z\",\"message\":\"failed provisioning\"}"
+      },
+      "write": {
+        "http_status": 500,
+        "elapsed_ms": 13.66,
+        "body": "code: 60, message: Table default.metrics does not exist. Maybe you meant graphite.metrics?\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: generator
+  namespace: prometheus-clickhouse
+  labels:
+    app: generator
+    app.kubernetes.io/name: generator
+    app.kubernetes.io/part-of: prometheus-clickhouse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: generator
+  template:
+    metadata:
+      labels:
+        app: generator
+    spec:
+      containers:
+        - name: generator
+          image: python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/bench/harness/generator.py", "--host", "0.0.0.0", "--port", "8080"]
+          env:
+            - name: GENERATOR_PROFILE
+              value: live
+            - name: GENERATOR_SERIES
+              value: "51"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 250m
+              memory: 64Mi
+          volumeMounts:
+            - name: generator-script
+              mountPath: /app/bench/harness/generator.py
+              subPath: generator.py
+              readOnly: true
+      volumes:
+        - name: generator-script
+          configMap:
+            name: generator-script
+            items:
+              - key: generator.py
+                path: generator.py
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: generator
+  namespace: prometheus-clickhouse
+  labels:
+    app: generator
+    app.kubernetes.io/part-of: prometheus-clickhouse
+spec:
+  selector:
+    app: generator
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

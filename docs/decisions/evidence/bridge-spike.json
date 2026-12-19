@@ -1,0 +1,35 @@
+{
+  "bridge_commit": "1d006c4f7915da43e31e3873eff63af755552da6",
+  "clickhouse_version": "26.8.70.13",
+  "go_version": "go version go1.26.12 linux/amd64",
+  "spike_url": "http://127.0.0.1:18123 (authless temporary instance)",
+  "provision_default": {
+    "exit_code": 0,
+    "stdout": "Exiting",
+    "stderr": "{\"level\":\"error\",\"error\":\"open ./provision.sql: file does not exist\",\"time\":\"2026-12-19T22:17:27Z\",\"message\":\"failed provisioning\"}"
+  },
+  "provision_naive": {
+    "exit_code": 0,
+    "stdout": "Exiting",
+    "stderr": ""
+  },
+  "write_read": {
+    "write": {
+      "http_status": 500,
+      "elapsed_ms": 64.47,
+      "response_body": "code: 16, message: No such column tags.key in table default.metrics (d6adab00-9fdd-4889-b67c-162f7cdf46c4)\n"
+    },
+    "clickhouse_rows": [],
+    "ddl": "CREATE TABLE default.metrics\n(\n    `timestamp` DateTime CODEC(DoubleDelta, ZSTD(1)),\n    `name` String CODEC(ZSTD(1)),\n    `tags` Map(String, String) CODEC(ZSTD(1)),\n    `value` Float64 CODEC(DoubleDelta, ZSTD(1))\n)\nENGINE = MergeTree\nPRIMARY KEY (name, tags, timestamp)\nORDER BY (name, tags, timestamp)\nSETTINGS index_granularity = 8192\n",
+    "read": {
+      "http_status": 200,
+      "error": "",
+      "series": []
+    },
+    "label_matcher_read": {
+      "http_status": 500,
+      "error": "have no arg for param ? at last 1 positions\n",
+      "series_count": 0
+    }
+  }
+}

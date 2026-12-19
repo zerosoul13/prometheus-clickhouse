@@ -1,0 +1,1196 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-19T22:37:30Z",
+  "run": "f87500e669",
+  "duration_seconds": 119.4,
+  "host": {
+    "hostname": "82a8b12b1fa9",
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu_model": "AMD Ryzen 7 5700G with Radeon Graphics",
+    "logical_cpus": 16,
+    "memory_total_bytes": 31486492672,
+    "python": "3.13.5",
+    "loadavg": [
+      6.04541015625,
+      3.9052734375,
+      3.529296875
+    ],
+    "disk": {
+      "total_bytes": 269427478528,
+      "free_bytes": 9191862272,
+      "used_bytes": 246474944512
+    }
+  },
+  "versions": {
+    "schema": 1,
+    "generated_at": "2026-12-19",
+    "images": {
+      "clickhouse": {
+        "ref": "clickhouse/clickhouse-server:26.8.70.13@sha256:1412fa78a67352fd3d919534800ae3323ea40019e70c7a834a25930de89c082b",
+        "version": "26.8.70.13",
+        "digest": "sha256:1412fa78a67352fd3d919534800ae3323ea40019e70c7a834a25930de89c082b"
+      },
+      "prometheus": {
+        "ref": "prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "version": "v3.17.0",
+        "digest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      },
+      "grafana": {
+        "ref": "grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+        "version": "13.4.0",
+        "digest": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+      },
+      "squirreldb": {
+        "ref": "bleemeo/squirreldb:26.11.26.075258@sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764",
+        "version": "26.11.26.075258",
+        "digest": "sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764"
+      },
+      "python": {
+        "ref": "python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534",
+        "version": "3.13-slim",
+        "digest": "sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534"
+      }
+    },
+    "grafana_plugin": {
+      "id": "grafana-clickhouse-datasource",
+      "version": "4.26.0",
+      "url": "https://grafana.com/api/plugins/grafana-clickhouse-datasource/versions/4.26.0/download",
+      "sha256": "1aa7dd5cdb6aaceeb10889aa2accebd64bb6af6b0ff451ced8c8cce15dd3981f"
+    },
+    "native": {
+      "clickhouse": {
+        "version": "26.8.70.13",
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-26.8.70.13-amd64.tgz",
+        "archive_sha512": "6c40e1631dc5898f5e51ce0a1c0e9156edbc5b23311cbcfa8f7e7246725310a0639cb7ed536d3f3f5523d458ad0c5924538ff17089e5069457210a7f1ab2cdd8",
+        "binary_sha256": "bb3652d9165f29aa964a6bf81ff2cd951ca7c4bd9978fc8058363fbce2ac6336"
+      },
+      "prometheus": {
+        "version": "3.17.0",
+        "url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz",
+        "archive_sha256": "9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427",
+        "binary_sha256": "5c1b9190ffd8ef8f094d47237699886995c3783fd14db1bb93c3092394b998ca",
+        "promtool_sha256": "45a75c8a8e24b3eb2778110ab21ead3c896c6fa2a2b5cf7ebdfd7e695f0d13ed"
+      },
+      "grafana": {
+        "version": "13.4.0",
+        "url": "https://dl.grafana.com/oss/release/grafana-13.4.0.linux-amd64.tar.gz",
+        "archive_sha256": "536489fe267a1679697abd4b389223e0ed3a58a94837590ca4cf422ffe8c8d23",
+        "binary_sha256": "9416d16f2e4f050f13d2f1ce73e24374c4538e9f4f375e4ad2411e346187bd99"
+      },
+      "squirreldb": {
+        "version": "26.11.26.075258",
+        "url": "https://github.com/bleemeo/squirreldb/releases/download/26.11.26.075258/squirreldb-linux_x86_64.bin",
+        "binary_sha256": "5d9adf5637cfe35d32cb302696ad6145b39c5b47f643184675c309227a3129c5"
+      },
+      "kubectl": {
+        "version": "1.31.1",
+        "url": "https://dl.k8s.io/release/v1.31.1/bin/linux/amd64/kubectl",
+        "binary_sha256": "57b514a7facce4ee62c93b8dc21fda8cf62ef3fed22e44ffc9d167eab843b2ae"
+      },
+      "kubeconform": {
+        "version": "0.8.0",
+        "url": "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz",
+        "archive_sha256": "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883",
+        "binary_sha256": "457722b36e98d7bdbc91525e594951ef5d7ea3a29da2d13b9b28a2fb8a5097b7"
+      }
+    }
+  },
+  "methodology": {
+    "write_path": "generator -> Prometheus writer scrape (2s) -> remote_write -> SquirrelDB -> ClickHouse",
+    "read_path": "query workers -> Prometheus backend -> remote_read -> SquirrelDB -> ClickHouse",
+    "query_mix": [
+      {
+        "id": "rate_total",
+        "kind": "instant",
+        "expr": "sum(rate(bench_requests_total[1m]))"
+      },
+      {
+        "id": "topk_workload",
+        "kind": "instant",
+        "expr": "topk(5, bench_workload_value)"
+      },
+      {
+        "id": "histogram_p95",
+        "kind": "instant",
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(bench_request_duration_seconds_bucket[1m])))"
+      },
+      {
+        "id": "critical_avg",
+        "kind": "instant",
+        "expr": "avg by (service) (bench_workload_value{tier=\"critical\"})"
+      },
+      {
+        "id": "label_matcher_sum",
+        "kind": "instant",
+        "expr": "sum by (shard) (bench_workload_value{service=~\"svc-0[0-4]\",shard=~\"1|2\"})"
+      },
+      {
+        "id": "series_count",
+        "kind": "instant",
+        "expr": "count(bench_workload_value)"
+      },
+      {
+        "id": "range_rate",
+        "kind": "range",
+        "expr": "sum(rate(bench_requests_total[1m]))",
+        "range_seconds": 180,
+        "step_seconds": 30
+      }
+    ],
+    "resource_sampling": "native supervisor /procs sampled every 1s; Prometheus process metrics fallback"
+  },
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "description": "Small 50-series workload with one query worker.",
+      "generator_profile": "baseline",
+      "configured_series": 50,
+      "warmup": {
+        "observed_target_series": 120.0,
+        "expected_target_series": 120,
+        "observed_scrape_samples": 124.0,
+        "wait_seconds": 4.7
+      },
+      "duration_seconds": 15.038,
+      "query_workers": 1,
+      "write": {
+        "generator_scraped_series": 124.0,
+        "remote_write_samples": 15287.0,
+        "remote_write_samples_per_second": 1016.562,
+        "remote_write_failed_samples": 0.0,
+        "remote_write_retried_samples": 0.0,
+        "remote_write_bytes": 297641.0,
+        "remote_write_pending_end": 176.0,
+        "flush_points": 16036.0,
+        "flush_points_per_second": 1066.37,
+        "clickhouse_inserted_rows": 47729.0,
+        "clickhouse_inserted_rows_per_second": 3173.906,
+        "clickhouse_queries": 442.0,
+        "flush_errors": 0.0,
+        "wal_dropped_points": 0.0,
+        "wal_length_start": 0.0,
+        "wal_length_end": 0.0,
+        "write_error_rate": 0.0
+      },
+      "queries": {
+        "workers": 1,
+        "duration_seconds": 15.0,
+        "total_queries": 213,
+        "successful_queries": 213,
+        "failed_queries": 0,
+        "error_rate": 0.0,
+        "throughput_qps": 14.2,
+        "latency_ms": {
+          "count": 213,
+          "min_ms": 14.882,
+          "mean_ms": 20.48,
+          "p50_ms": 19.192,
+          "p95_ms": 26.694,
+          "p99_ms": 39.436,
+          "max_ms": 78.974
+        },
+        "per_query": {
+          "rate_total": {
+            "count": 31,
+            "min_ms": 16.226,
+            "mean_ms": 20.552,
+            "p50_ms": 19.523,
+            "p95_ms": 26.579,
+            "p99_ms": 39.261,
+            "max_ms": 39.261,
+            "total": 31,
+            "errors": 0
+          },
+          "topk_workload": {
+            "count": 31,
+            "min_ms": 15.758,
+            "mean_ms": 22.592,
+            "p50_ms": 19.188,
+            "p95_ms": 49.519,
+            "p99_ms": 78.974,
+            "max_ms": 78.974,
+            "total": 31,
+            "errors": 0
+          },
+          "histogram_p95": {
+            "count": 31,
+            "min_ms": 14.882,
+            "mean_ms": 20.63,
+            "p50_ms": 19.025,
+            "p95_ms": 33.668,
+            "p99_ms": 37.586,
+            "max_ms": 37.586,
+            "total": 31,
+            "errors": 0
+          },
+          "critical_avg": {
+            "count": 30,
+            "min_ms": 15.206,
+            "mean_ms": 19.435,
+            "p50_ms": 18.269,
+            "p95_ms": 25.948,
+            "p99_ms": 26.046,
+            "max_ms": 26.046,
+            "total": 30,
+            "errors": 0
+          },
+          "label_matcher_sum": {
+            "count": 30,
+            "min_ms": 14.962,
+            "mean_ms": 20.679,
+            "p50_ms": 18.763,
+            "p95_ms": 26.694,
+            "p99_ms": 39.436,
+            "max_ms": 39.436,
+            "total": 30,
+            "errors": 0
+          },
+          "series_count": {
+            "count": 30,
+            "min_ms": 16.345,
+            "mean_ms": 19.582,
+            "p50_ms": 19.062,
+            "p95_ms": 28.156,
+            "p99_ms": 31.935,
+            "max_ms": 31.935,
+            "total": 30,
+            "errors": 0
+          },
+          "range_rate": {
+            "count": 30,
+            "min_ms": 16.187,
+            "mean_ms": 19.81,
+            "p50_ms": 19.055,
+            "p95_ms": 26.412,
+            "p99_ms": 32.505,
+            "max_ms": 32.505,
+            "total": 30,
+            "errors": 0
+          }
+        },
+        "sample_errors": []
+      },
+      "resources": {
+        "services": {
+          "clickhouse": {
+            "cpu_percent": 0.399,
+            "rss_bytes": 156950528,
+            "peak_rss_bytes": 156950528
+          },
+          "generator": {
+            "cpu_percent": 0.0,
+            "rss_bytes": 19668992,
+            "peak_rss_bytes": 19668992
+          },
+          "grafana": {
+            "cpu_percent": 1.263,
+            "rss_bytes": 398262272,
+            "peak_rss_bytes": 398262272
+          },
+          "prometheus-backend": {
+            "cpu_percent": 2.926,
+            "rss_bytes": 108244992,
+            "peak_rss_bytes": 111656960
+          },
+          "prometheus-reference": {
+            "cpu_percent": 0.332,
+            "rss_bytes": 103133184,
+            "peak_rss_bytes": 103133184
+          },
+          "prometheus-writer": {
+            "cpu_percent": 1.263,
+            "rss_bytes": 148738048,
+            "peak_rss_bytes": 148738048
+          },
+          "squirreldb": {
+            "cpu_percent": 4.854,
+            "rss_bytes": 76959744,
+            "peak_rss_bytes": 82182144
+          }
+        },
+        "total_cpu_percent": 11.039,
+        "total_rss_bytes": 1011957760,
+        "peak_total_rss_bytes": 1020592128
+      },
+      "storage": {
+        "active_parts": 4,
+        "rows": 55039,
+        "compressed_bytes": 439976,
+        "uncompressed_bytes": 2092103,
+        "compression_ratio": 4.755
+      },
+      "budgets": {
+        "min_flush_points_per_second": 500,
+        "max_query_p95_ms": 1000,
+        "max_query_error_rate": 0.01,
+        "max_write_error_rate": 0.01
+      },
+      "checks": {
+        "flush_points_per_second": {
+          "actual": 1066.37,
+          "minimum": 500,
+          "passed": true
+        },
+        "query_p95_ms": {
+          "actual": 26.694,
+          "maximum": 1000,
+          "passed": true
+        },
+        "query_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        },
+        "write_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "sustained_write",
+      "description": "Steady 1,000-series scrape and remote-write workload.",
+      "generator_profile": "sustained",
+      "configured_series": 1000,
+      "warmup": {
+        "observed_target_series": 1070.0,
+        "expected_target_series": 1070,
+        "observed_scrape_samples": 1074.0,
+        "wait_seconds": 2.15
+      },
+      "duration_seconds": 15.02,
+      "query_workers": 1,
+      "write": {
+        "generator_scraped_series": 1074.0,
+        "remote_write_samples": 22908.0,
+        "remote_write_samples_per_second": 1525.21,
+        "remote_write_failed_samples": 0.0,
+        "remote_write_retried_samples": 0.0,
+        "remote_write_bytes": 388963.0,
+        "remote_write_pending_end": 2822.0,
+        "flush_points": 22908.0,
+        "flush_points_per_second": 1525.21,
+        "clickhouse_inserted_rows": 67383.0,
+        "clickhouse_inserted_rows_per_second": 4486.347,
+        "clickhouse_queries": 407.0,
+        "flush_errors": 0.0,
+        "wal_dropped_points": 0.0,
+        "wal_length_start": 0.0,
+        "wal_length_end": 0.0,
+        "write_error_rate": 0.0
+      },
+      "queries": {
+        "workers": 1,
+        "duration_seconds": 15.0,
+        "total_queries": 196,
+        "successful_queries": 196,
+        "failed_queries": 0,
+        "error_rate": 0.0,
+        "throughput_qps": 13.067,
+        "latency_ms": {
+          "count": 196,
+          "min_ms": 17.003,
+          "mean_ms": 26.51,
+          "p50_ms": 25.04,
+          "p95_ms": 38.7,
+          "p99_ms": 54.965,
+          "max_ms": 71.758
+        },
+        "per_query": {
+          "rate_total": {
+            "count": 28,
+            "min_ms": 17.725,
+            "mean_ms": 21.353,
+            "p50_ms": 21.076,
+            "p95_ms": 25.04,
+            "p99_ms": 25.383,
+            "max_ms": 25.383,
+            "total": 28,
+            "errors": 0
+          },
+          "topk_workload": {
+            "count": 28,
+            "min_ms": 26.766,
+            "mean_ms": 33.972,
+            "p50_ms": 31.815,
+            "p95_ms": 51.049,
+            "p99_ms": 53.513,
+            "max_ms": 53.513,
+            "total": 28,
+            "errors": 0
+          },
+          "histogram_p95": {
+            "count": 28,
+            "min_ms": 17.793,
+            "mean_ms": 23.64,
+            "p50_ms": 22.919,
+            "p95_ms": 28.836,
+            "p99_ms": 31.529,
+            "max_ms": 31.529,
+            "total": 28,
+            "errors": 0
+          },
+          "critical_avg": {
+            "count": 28,
+            "min_ms": 20.335,
+            "mean_ms": 25.73,
+            "p50_ms": 24.229,
+            "p95_ms": 32.909,
+            "p99_ms": 47.367,
+            "max_ms": 47.367,
+            "total": 28,
+            "errors": 0
+          },
+          "label_matcher_sum": {
+            "count": 28,
+            "min_ms": 18.839,
+            "mean_ms": 24.727,
+            "p50_ms": 23.458,
+            "p95_ms": 35.38,
+            "p99_ms": 39.166,
+            "max_ms": 39.166,
+            "total": 28,
+            "errors": 0
+          },
+          "series_count": {
+            "count": 28,
+            "min_ms": 25.956,
+            "mean_ms": 34.058,
+            "p50_ms": 31.884,
+            "p95_ms": 54.965,
+            "p99_ms": 71.758,
+            "max_ms": 71.758,
+            "total": 28,
+            "errors": 0
+          },
+          "range_rate": {
+            "count": 28,
+            "min_ms": 17.003,
+            "mean_ms": 22.087,
+            "p50_ms": 20.729,
+            "p95_ms": 30.56,
+            "p99_ms": 31.78,
+            "max_ms": 31.78,
+            "total": 28,
+            "errors": 0
+          }
+        },
+        "sample_errors": []
+      },
+      "resources": {
+        "services": {
+          "clickhouse": {
+            "cpu_percent": 0.399,
+            "rss_bytes": 156950528,
+            "peak_rss_bytes": 156950528
+          },
+          "generator": {
+            "cpu_percent": 0.133,
+            "rss_bytes": 20062208,
+            "peak_rss_bytes": 20062208
+          },
+          "grafana": {
+            "cpu_percent": 1.398,
+            "rss_bytes": 398393344,
+            "peak_rss_bytes": 398393344
+          },
+          "prometheus-backend": {
+            "cpu_percent": 6.192,
+            "rss_bytes": 111587328,
+            "peak_rss_bytes": 113229824
+          },
+          "prometheus-reference": {
+            "cpu_percent": 0.333,
+            "rss_bytes": 103133184,
+            "peak_rss_bytes": 103133184
+          },
+          "prometheus-writer": {
+            "cpu_percent": 1.398,
+            "rss_bytes": 161320960,
+            "peak_rss_bytes": 161320960
+          },
+          "squirreldb": {
+            "cpu_percent": 9.255,
+            "rss_bytes": 85565440,
+            "peak_rss_bytes": 90947584
+          }
+        },
+        "total_cpu_percent": 19.108,
+        "total_rss_bytes": 1037012992,
+        "peak_total_rss_bytes": 1044037632
+      },
+      "storage": {
+        "active_parts": 4,
+        "rows": 80325,
+        "compressed_bytes": 545012,
+        "uncompressed_bytes": 3053247,
+        "compression_ratio": 5.6022
+      },
+      "budgets": {
+        "min_flush_points_per_second": 800,
+        "max_query_p95_ms": 1500,
+        "max_query_error_rate": 0.01,
+        "max_write_error_rate": 0.01
+      },
+      "checks": {
+        "flush_points_per_second": {
+          "actual": 1525.21,
+          "minimum": 800,
+          "passed": true
+        },
+        "query_p95_ms": {
+          "actual": 38.7,
+          "maximum": 1500,
+          "passed": true
+        },
+        "query_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        },
+        "write_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "high_cardinality",
+      "description": "3,000-series scrape and remote-write workload to stress label cardinality.",
+      "generator_profile": "high_cardinality",
+      "configured_series": 3000,
+      "warmup": {
+        "observed_target_series": 3070.0,
+        "expected_target_series": 3070,
+        "observed_scrape_samples": 3074.0,
+        "wait_seconds": 2.63
+      },
+      "duration_seconds": 15.002,
+      "query_workers": 1,
+      "write": {
+        "generator_scraped_series": 3074.0,
+        "remote_write_samples": 38904.0,
+        "remote_write_samples_per_second": 2593.3,
+        "remote_write_failed_samples": 0.0,
+        "remote_write_retried_samples": 0.0,
+        "remote_write_bytes": 749596.0,
+        "remote_write_pending_end": 580.0,
+        "flush_points": 38904.0,
+        "flush_points_per_second": 2593.3,
+        "clickhouse_inserted_rows": 113706.0,
+        "clickhouse_inserted_rows_per_second": 7579.524,
+        "clickhouse_queries": 359.0,
+        "flush_errors": 0.0,
+        "wal_dropped_points": 0.0,
+        "wal_length_start": 0.0,
+        "wal_length_end": 3255.0,
+        "write_error_rate": 0.0
+      },
+      "queries": {
+        "workers": 1,
+        "duration_seconds": 15.0,
+        "total_queries": 172,
+        "successful_queries": 172,
+        "failed_queries": 0,
+        "error_rate": 0.0,
+        "throughput_qps": 11.467,
+        "latency_ms": {
+          "count": 172,
+          "min_ms": 18.124,
+          "mean_ms": 37.103,
+          "p50_ms": 28.247,
+          "p95_ms": 71.099,
+          "p99_ms": 80.646,
+          "max_ms": 118.105
+        },
+        "per_query": {
+          "rate_total": {
+            "count": 25,
+            "min_ms": 18.124,
+            "mean_ms": 23.24,
+            "p50_ms": 21.836,
+            "p95_ms": 32.758,
+            "p99_ms": 33.829,
+            "max_ms": 33.829,
+            "total": 25,
+            "errors": 0
+          },
+          "topk_workload": {
+            "count": 25,
+            "min_ms": 51.912,
+            "mean_ms": 67.871,
+            "p50_ms": 65.778,
+            "p95_ms": 80.646,
+            "p99_ms": 118.105,
+            "max_ms": 118.105,
+            "total": 25,
+            "errors": 0
+          },
+          "histogram_p95": {
+            "count": 25,
+            "min_ms": 19.107,
+            "mean_ms": 24.419,
+            "p50_ms": 24.32,
+            "p95_ms": 28.247,
+            "p99_ms": 33.641,
+            "max_ms": 33.641,
+            "total": 25,
+            "errors": 0
+          },
+          "critical_avg": {
+            "count": 25,
+            "min_ms": 25.09,
+            "mean_ms": 31.604,
+            "p50_ms": 30.723,
+            "p95_ms": 39.276,
+            "p99_ms": 39.637,
+            "max_ms": 39.637,
+            "total": 25,
+            "errors": 0
+          },
+          "label_matcher_sum": {
+            "count": 24,
+            "min_ms": 23.092,
+            "mean_ms": 27.541,
+            "p50_ms": 27.558,
+            "p95_ms": 31.329,
+            "p99_ms": 31.877,
+            "max_ms": 31.877,
+            "total": 24,
+            "errors": 0
+          },
+          "series_count": {
+            "count": 24,
+            "min_ms": 51.008,
+            "mean_ms": 59.804,
+            "p50_ms": 59.295,
+            "p95_ms": 71.099,
+            "p99_ms": 71.965,
+            "max_ms": 71.965,
+            "total": 24,
+            "errors": 0
+          },
+          "range_rate": {
+            "count": 24,
+            "min_ms": 19.849,
+            "mean_ms": 25.294,
+            "p50_ms": 24.165,
+            "p95_ms": 36.974,
+            "p99_ms": 42.049,
+            "max_ms": 42.049,
+            "total": 24,
+            "errors": 0
+          }
+        },
+        "sample_errors": []
+      },
+      "resources": {
+        "services": {
+          "clickhouse": {
+            "cpu_percent": 0.333,
+            "rss_bytes": 156950528,
+            "peak_rss_bytes": 156950528
+          },
+          "generator": {
+            "cpu_percent": 0.333,
+            "rss_bytes": 20799488,
+            "peak_rss_bytes": 20799488
+          },
+          "grafana": {
+            "cpu_percent": 1.2,
+            "rss_bytes": 398393344,
+            "peak_rss_bytes": 398393344
+          },
+          "prometheus-backend": {
+            "cpu_percent": 10.399,
+            "rss_bytes": 116068352,
+            "peak_rss_bytes": 120107008
+          },
+          "prometheus-reference": {
+            "cpu_percent": 0.267,
+            "rss_bytes": 103133184,
+            "peak_rss_bytes": 103133184
+          },
+          "prometheus-writer": {
+            "cpu_percent": 1.267,
+            "rss_bytes": 165515264,
+            "peak_rss_bytes": 165515264
+          },
+          "squirreldb": {
+            "cpu_percent": 15.665,
+            "rss_bytes": 95297536,
+            "peak_rss_bytes": 98189312
+          }
+        },
+        "total_cpu_percent": 29.463,
+        "total_rss_bytes": 1056157696,
+        "peak_total_rss_bytes": 1063088128
+      },
+      "storage": {
+        "active_parts": 5,
+        "rows": 125306,
+        "compressed_bytes": 988006,
+        "uncompressed_bytes": 4762870,
+        "compression_ratio": 4.8207
+      },
+      "budgets": {
+        "min_flush_points_per_second": 1500,
+        "max_query_p95_ms": 2000,
+        "max_query_error_rate": 0.01,
+        "max_write_error_rate": 0.01
+      },
+      "checks": {
+        "flush_points_per_second": {
+          "actual": 2593.3,
+          "minimum": 1500,
+          "passed": true
+        },
+        "query_p95_ms": {
+          "actual": 71.099,
+          "maximum": 2000,
+          "passed": true
+        },
+        "query_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        },
+        "write_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "concurrent_query_mix",
+      "description": "1,000-series write load with eight concurrent query workers.",
+      "generator_profile": "sustained",
+      "configured_series": 1000,
+      "warmup": {
+        "observed_target_series": 1070.0,
+        "expected_target_series": 1070,
+        "observed_scrape_samples": 1074.0,
+        "wait_seconds": 3.66
+      },
+      "duration_seconds": 20.086,
+      "query_workers": 8,
+      "write": {
+        "generator_scraped_series": 1074.0,
+        "remote_write_samples": 26248.0,
+        "remote_write_samples_per_second": 1306.766,
+        "remote_write_failed_samples": 0.0,
+        "remote_write_retried_samples": 0.0,
+        "remote_write_bytes": 510720.0,
+        "remote_write_pending_end": 2822.0,
+        "flush_points": 28076.0,
+        "flush_points_per_second": 1397.774,
+        "clickhouse_inserted_rows": 78185.0,
+        "clickhouse_inserted_rows_per_second": 3892.469,
+        "clickhouse_queries": 3020.0,
+        "flush_errors": 0.0,
+        "wal_dropped_points": 0.0,
+        "wal_length_start": 1828.0,
+        "wal_length_end": 0.0,
+        "write_error_rate": 0.0
+      },
+      "queries": {
+        "workers": 8,
+        "duration_seconds": 20.0,
+        "total_queries": 1501,
+        "successful_queries": 1501,
+        "failed_queries": 0,
+        "error_rate": 0.0,
+        "throughput_qps": 75.05,
+        "latency_ms": {
+          "count": 1501,
+          "min_ms": 15.538,
+          "mean_ms": 56.595,
+          "p50_ms": 39.225,
+          "p95_ms": 128.868,
+          "p99_ms": 161.783,
+          "max_ms": 229.611
+        },
+        "per_query": {
+          "rate_total": {
+            "count": 215,
+            "min_ms": 17.058,
+            "mean_ms": 31.688,
+            "p50_ms": 28.331,
+            "p95_ms": 58.109,
+            "p99_ms": 79.437,
+            "max_ms": 93.03,
+            "total": 215,
+            "errors": 0
+          },
+          "topk_workload": {
+            "count": 213,
+            "min_ms": 69.508,
+            "mean_ms": 108.612,
+            "p50_ms": 103.199,
+            "p95_ms": 157.99,
+            "p99_ms": 175.334,
+            "max_ms": 212.496,
+            "total": 213,
+            "errors": 0
+          },
+          "histogram_p95": {
+            "count": 214,
+            "min_ms": 17.978,
+            "mean_ms": 31.859,
+            "p50_ms": 28.381,
+            "p95_ms": 56.011,
+            "p99_ms": 60.718,
+            "max_ms": 68.447,
+            "total": 214,
+            "errors": 0
+          },
+          "critical_avg": {
+            "count": 215,
+            "min_ms": 28.254,
+            "mean_ms": 47.004,
+            "p50_ms": 43.619,
+            "p95_ms": 76.613,
+            "p99_ms": 96.147,
+            "max_ms": 103.186,
+            "total": 215,
+            "errors": 0
+          },
+          "label_matcher_sum": {
+            "count": 215,
+            "min_ms": 21.606,
+            "mean_ms": 40.152,
+            "p50_ms": 37.724,
+            "p95_ms": 64.982,
+            "p99_ms": 88.145,
+            "max_ms": 95.801,
+            "total": 215,
+            "errors": 0
+          },
+          "series_count": {
+            "count": 215,
+            "min_ms": 70.46,
+            "mean_ms": 107.884,
+            "p50_ms": 102.737,
+            "p95_ms": 158.265,
+            "p99_ms": 181.013,
+            "max_ms": 229.611,
+            "total": 215,
+            "errors": 0
+          },
+          "range_rate": {
+            "count": 214,
+            "min_ms": 15.538,
+            "mean_ms": 29.21,
+            "p50_ms": 27.319,
+            "p95_ms": 45.873,
+            "p99_ms": 61.074,
+            "max_ms": 80.446,
+            "total": 214,
+            "errors": 0
+          }
+        },
+        "sample_errors": []
+      },
+      "resources": {
+        "services": {
+          "clickhouse": {
+            "cpu_percent": 0.498,
+            "rss_bytes": 156950528,
+            "peak_rss_bytes": 156950528
+          },
+          "generator": {
+            "cpu_percent": 0.199,
+            "rss_bytes": 20799488,
+            "peak_rss_bytes": 20799488
+          },
+          "grafana": {
+            "cpu_percent": 1.991,
+            "rss_bytes": 398393344,
+            "peak_rss_bytes": 398393344
+          },
+          "prometheus-backend": {
+            "cpu_percent": 90.659,
+            "rss_bytes": 125530112,
+            "peak_rss_bytes": 126173184
+          },
+          "prometheus-reference": {
+            "cpu_percent": 0.498,
+            "rss_bytes": 103395328,
+            "peak_rss_bytes": 103395328
+          },
+          "prometheus-writer": {
+            "cpu_percent": 1.792,
+            "rss_bytes": 172462080,
+            "peak_rss_bytes": 172462080
+          },
+          "squirreldb": {
+            "cpu_percent": 148.261,
+            "rss_bytes": 99221504,
+            "peak_rss_bytes": 104611840
+          }
+        },
+        "total_cpu_percent": 243.898,
+        "total_rss_bytes": 1076752384,
+        "peak_total_rss_bytes": 1082785792
+      },
+      "storage": {
+        "active_parts": 4,
+        "rows": 166911,
+        "compressed_bytes": 978232,
+        "uncompressed_bytes": 6344205,
+        "compression_ratio": 6.4854
+      },
+      "budgets": {
+        "min_flush_points_per_second": 800,
+        "max_query_p95_ms": 1500,
+        "max_query_error_rate": 0.02,
+        "max_write_error_rate": 0.01
+      },
+      "checks": {
+        "flush_points_per_second": {
+          "actual": 1397.774,
+          "minimum": 800,
+          "passed": true
+        },
+        "query_p95_ms": {
+          "actual": 128.868,
+          "maximum": 1500,
+          "passed": true
+        },
+        "query_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.02,
+          "passed": true
+        },
+        "write_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "short_soak",
+      "description": "Thirty seconds of 500-series writes with four concurrent query workers.",
+      "generator_profile": "soak",
+      "configured_series": 500,
+      "warmup": {
+        "observed_target_series": 570.0,
+        "expected_target_series": 570,
+        "observed_scrape_samples": 574.0,
+        "wait_seconds": 3.16
+      },
+      "duration_seconds": 30.162,
+      "query_workers": 4,
+      "write": {
+        "generator_scraped_series": 574.0,
+        "remote_write_samples": 37269.0,
+        "remote_write_samples_per_second": 1235.611,
+        "remote_write_failed_samples": 0.0,
+        "remote_write_retried_samples": 0.0,
+        "remote_write_bytes": 727335.0,
+        "remote_write_pending_end": 4835.0,
+        "flush_points": 37269.0,
+        "flush_points_per_second": 1235.611,
+        "clickhouse_inserted_rows": 113903.0,
+        "clickhouse_inserted_rows_per_second": 3776.324,
+        "clickhouse_queries": 2488.0,
+        "flush_errors": 0.0,
+        "wal_dropped_points": 0.0,
+        "wal_length_start": 0.0,
+        "wal_length_end": 1328.0,
+        "write_error_rate": 0.0
+      },
+      "queries": {
+        "workers": 4,
+        "duration_seconds": 30.0,
+        "total_queries": 1228,
+        "successful_queries": 1228,
+        "failed_queries": 0,
+        "error_rate": 0.0,
+        "throughput_qps": 40.933,
+        "latency_ms": {
+          "count": 1228,
+          "min_ms": 17.786,
+          "mean_ms": 47.831,
+          "p50_ms": 33.851,
+          "p95_ms": 100.897,
+          "p99_ms": 126.716,
+          "max_ms": 179.759
+        },
+        "per_query": {
+          "rate_total": {
+            "count": 175,
+            "min_ms": 17.786,
+            "mean_ms": 25.723,
+            "p50_ms": 24.886,
+            "p95_ms": 33.951,
+            "p99_ms": 42.892,
+            "max_ms": 58.885,
+            "total": 175,
+            "errors": 0
+          },
+          "topk_workload": {
+            "count": 176,
+            "min_ms": 64.924,
+            "mean_ms": 89.108,
+            "p50_ms": 85.772,
+            "p95_ms": 120.082,
+            "p99_ms": 158.453,
+            "max_ms": 175.179,
+            "total": 176,
+            "errors": 0
+          },
+          "histogram_p95": {
+            "count": 175,
+            "min_ms": 18.903,
+            "mean_ms": 26.816,
+            "p50_ms": 25.019,
+            "p95_ms": 36.653,
+            "p99_ms": 66.154,
+            "max_ms": 67.01,
+            "total": 175,
+            "errors": 0
+          },
+          "critical_avg": {
+            "count": 176,
+            "min_ms": 29.86,
+            "mean_ms": 40.193,
+            "p50_ms": 37.955,
+            "p95_ms": 52.195,
+            "p99_ms": 89.678,
+            "max_ms": 92.348,
+            "total": 176,
+            "errors": 0
+          },
+          "label_matcher_sum": {
+            "count": 176,
+            "min_ms": 24.76,
+            "mean_ms": 34.783,
+            "p50_ms": 32.773,
+            "p95_ms": 47.978,
+            "p99_ms": 69.547,
+            "max_ms": 78.934,
+            "total": 176,
+            "errors": 0
+          },
+          "series_count": {
+            "count": 175,
+            "min_ms": 68.662,
+            "mean_ms": 91.463,
+            "p50_ms": 86.451,
+            "p95_ms": 126.716,
+            "p99_ms": 169.266,
+            "max_ms": 179.759,
+            "total": 175,
+            "errors": 0
+          },
+          "range_rate": {
+            "count": 175,
+            "min_ms": 18.297,
+            "mean_ms": 26.612,
+            "p50_ms": 24.527,
+            "p95_ms": 41.661,
+            "p99_ms": 56.919,
+            "max_ms": 64.559,
+            "total": 175,
+            "errors": 0
+          }
+        },
+        "sample_errors": []
+      },
+      "resources": {
+        "services": {
+          "clickhouse": {
+            "cpu_percent": 0.398,
+            "rss_bytes": 156950528,
+            "peak_rss_bytes": 156950528
+          },
+          "generator": {
+            "cpu_percent": 0.099,
+            "rss_bytes": 20799488,
+            "peak_rss_bytes": 20799488
+          },
+          "grafana": {
+            "cpu_percent": 1.857,
+            "rss_bytes": 395145216,
+            "peak_rss_bytes": 398393344
+          },
+          "prometheus-backend": {
+            "cpu_percent": 47.045,
+            "rss_bytes": 116875264,
+            "peak_rss_bytes": 123285504
+          },
+          "prometheus-reference": {
+            "cpu_percent": 0.298,
+            "rss_bytes": 103395328,
+            "peak_rss_bytes": 103395328
+          },
+          "prometheus-writer": {
+            "cpu_percent": 1.558,
+            "rss_bytes": 180064256,
+            "peak_rss_bytes": 180064256
+          },
+          "squirreldb": {
+            "cpu_percent": 76.088,
+            "rss_bytes": 106332160,
+            "peak_rss_bytes": 109625344
+          }
+        },
+        "total_cpu_percent": 127.344,
+        "total_rss_bytes": 1079562240,
+        "peak_total_rss_bytes": 1092513792
+      },
+      "storage": {
+        "active_parts": 3,
+        "rows": 209585,
+        "compressed_bytes": 1042782,
+        "uncompressed_bytes": 7966162,
+        "compression_ratio": 7.6393
+      },
+      "budgets": {
+        "min_flush_points_per_second": 700,
+        "max_query_p95_ms": 1500,
+        "max_query_error_rate": 0.01,
+        "max_write_error_rate": 0.01
+      },
+      "checks": {
+        "flush_points_per_second": {
+          "actual": 1235.611,
+          "minimum": 700,
+          "passed": true
+        },
+        "query_p95_ms": {
+          "actual": 100.897,
+          "maximum": 1500,
+          "passed": true
+        },
+        "query_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        },
+        "write_error_rate": {
+          "actual": 0.0,
+          "maximum": 0.01,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ]
+}

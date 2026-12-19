@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "evaluated_at": "2026-12-19T22:17:54Z",
+  "environment": {
+    "docker_available": false,
+    "note": "Docker and talosctl were not installed in this environment. The bridge alternative was built and exercised natively against a temporary ClickHouse 26.8.70.13 instance with Go 1.26.12; the selected adapter was exercised live on the native stack."
+  },
+  "selected": {
+    "name": "SquirrelDB (bleemeo/squirreldb) with ClickHouse backend",
+    "version": "26.11.26.075258",
+    "pinned_image": {
+      "ref": "bleemeo/squirreldb:26.11.26.075258@sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764",
+      "version": "26.11.26.075258",
+      "digest": "sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764"
+    },
+    "live_evidence": [
+      "docs/evidence/verify-results.md",
+      "docs/evidence/golden-results.md",
+      "docs/evidence/clickhouse-schema.json",
+      "bench/results/latest.md"
+    ]
+  },
+  "alternatives": {
+    "sinkingpoint/prometheus-clickhouse-bridge": {
+      "repo": "sinkingpoint/prometheus-clickhouse-bridge",
+      "url": "https://github.com/sinkingpoint/prometheus-clickhouse-bridge",
+      "description": "A Go daemon that provides a Prometheus Remote Read/Write interface on top of Clickhouse",
+      "default_branch": "main",
+      "pushed_at": "2024-05-28T11:16:17Z",
+      "updated_at": "2026-10-22T13:49:49Z",
+      "archived": false,
+      "open_issues": 0,
+      "license": null,
+      "commit": "1d006c4f7915da43e31e3873eff63af755552da6",
+      "committed_at": "2024-05-28T21:16:11+10:00",
+      "subject": "add optimisers",
+      "source_checks": {
+        "tests": "none found (*_test.go absent)",
+        "prometheus_module": "github.com/prometheus/prometheus v0.38.0",
+        "dockerfile_builder": "golang:1.18.7-alpine while go.mod declares go 1.21 and toolchain go1.21.9",
+        "auth": "main.go constructs clickhouse.Options{Addr: ...} with no username/password fields",
+        "provision_default": "README and CLI default to ./provision.sql, but embedded templates live under sql/*.sql; default provision fails and exits 0",
+        "timestamp_resolution": "remote_write.go sends series.Timestamp/1000 into DateTime (seconds); remote_read.go converts back with timestamp.UnixMilli()",
+        "schema_operations": "no TTL, partition key, deduplication, or compression policy in shipped SQL templates"
+      },
+      "runtime_evidence": [
+        "docs/decisions/evidence/bridge-auth-spike.txt",
+        "docs/decisions/evidence/bridge-spike.json",
+        "docs/decisions/evidence/bridge-schema-spike.json"
+      ],
+      "observed_failures": [
+        "Default provision fails: open ./provision.sql: file does not exist (exit code 0)",
+        "Password-protected ClickHouse rejected bridge provisioning: Authentication failed (exit code 0)",
+        "metrics-naive, metrics-low-cardinality-names, and metrics-low-cardinality-labels schemas reject writes with No such column tags.key",
+        "metrics-split.sql fails to provision because ClickHouse rejects multi-statements; the bridge still exits 0",
+        "metrics-nested and metrics-nested-gorilla accept writes, but remote read fails with (tags map) column tags - needs a slice or any",
+        "Label matcher remote read fails with have no arg for param ? at last 1 positions",
+        "Sub-second samples at .123 and .456 are both stored at second resolution as 2026-12-19 22:15:00"
+      ]
+    },
+    "clickvisual/prom2click": {
+      "repo": "clickvisual/prom2click",
+      "url": "https://github.com/clickvisual/prom2click",
+      "description": "prometheus to clickhouse",
+      "default_branch": "main",
+      "pushed_at": "2026-06-26T11:36:46Z",
+      "updated_at": "2026-06-26T11:36:50Z",
+      "archived": false,
+      "open_issues": 0,
+      "license": null,
+      "commit": "fd6497a02c62c4efa777445b49f06f926847b481",
+      "committed_at": "2026-06-26T19:36:42+08:00",
+      "subject": "fix: set remote read response headers",
+      "source_checks": {
+        "tests": "Go unit tests exist in repo; no standalone main package or Dockerfile",
+        "prometheus_module": "github.com/prometheus/prometheus v0.35.0",
+        "readme": "38 bytes (no operational documentation)",
+        "auth": "ClickhouseDSN only; no documented auth/TLS provisioning or secret handling",
+        "timestamp_resolution": "prom_writer.go converts samples with time.Unix(sample.Timestamp/1000, 0) (seconds)",
+        "read_semantics": "prom_reader.go groups read results into a single response result and applies quantile aggregation using ClickhouseQuantile (default 0.75) over configured time buckets",
+        "schema_operations": "no DDL, TTL, partitioning, or deduplication checked into the repository"
+      },
+      "decision": "rejected before runtime spike: not a deployable standalone adapter and lacks schema/lifecycle support"
+    },
+    "mindis/prom2click": {
+      "repo": "mindis/prom2click",
+      "url": "https://github.com/mindis/prom2click",
+      "description": "Prometheus remote storage adaptor for Clickhouse ",
+      "default_branch": "master",
+      "pushed_at": "2024-04-29T02:30:26Z",
+      "updated_at": "2026-12-19T13:08:31Z",
+      "archived": false,
+      "open_issues": 4,
+      "license": "Apache-2.0",
+      "commit": "920296cbccc19c64a43239d57f62823c7e4638d0",
+      "committed_at": "2017-06-17T14:23:26+10:00",
+      "subject": "speling",
+      "source_checks": {
+        "tests": "README states \"there are no tests (yet)\"",
+        "dependency_management": "Glide (glide.yaml/glide.lock) from 2017; Prometheus client_golang v0.8.0; old kshvakov/clickhouse driver",
+        "readme_status": "describes project as early-stage experimental",
+        "timestamp_resolution": "srp.go uses time.Unix(sample.TimestampMs/1000, 0) (seconds) and schema uses DateTime",
+        "schema_operations": "schema.sql requires ReplicatedGraphiteMergeTree and a graphite_rollup configuration; no TTL or dedupe"
+      },
+      "decision": "rejected: unmaintained since 2017 and requires GraphiteMergeTree rollup setup"
+    },
+    "prometheus-native": {
+      "version": "3.17.0",
+      "evidence": "docs/decisions/evidence/prometheus-storage-flags.txt",
+      "decision": "rejected as a direct backend: Prometheus 3.17.0 provides generic remote_write/remote_read and a remote-write receiver, not a ClickHouse storage backend; an adapter is required."
+    }
+  },
+  "decision": "Use SquirrelDB 26.11.26.075258 as the remote write/read adapter with ClickHouse backend."
+}

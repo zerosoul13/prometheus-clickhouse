@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: squirreldb
+  namespace: prometheus-clickhouse
+  labels:
+    app: squirreldb
+    app.kubernetes.io/name: squirreldb
+    app.kubernetes.io/part-of: prometheus-clickhouse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: squirreldb
+  template:
+    metadata:
+      labels:
+        app: squirreldb
+    spec:
+      containers:
+        - name: squirreldb
+          image: bleemeo/squirreldb:26.11.26.075258@sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SQUIRRELDB_BACKEND
+              value: clickhouse
+            - name: SQUIRRELDB_CLICKHOUSE_ADDRESSES
+              value: clickhouse:9000
+            - name: SQUIRRELDB_CLICKHOUSE_DATABASE
+              value: prometheus
+            - name: SQUIRRELDB_CLICKHOUSE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: prometheus-clickhouse-secrets
+                  key: clickhouse-user
+            - name: SQUIRRELDB_CLICKHOUSE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: prometheus-clickhouse-secrets
+                  key: clickhouse-password
+            - name: SQUIRRELDB_LISTEN_ADDRESS
+              value: 0.0.0.0:9201
+            - name: SQUIRRELDB_DEFAULT_TIME_TO_LIVE
+              value: 720h
+            - name: SQUIRRELDB_TELEMETRY_ENABLED
+              value: "false"
+            - name: SQUIRRELDB_CLICKHOUSE_WAL_FLUSH_DELAY
+              value: 1s
+          ports:
+            - name: http
+              containerPort: 9201
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+          livenessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: squirreldb
+  namespace: prometheus-clickhouse
+  labels:
+    app: squirreldb
+    app.kubernetes.io/part-of: prometheus-clickhouse
+spec:
+  selector:
+    app: squirreldb
+  ports:
+    - name: http
+      port: 9201
+      targetPort: http

@@ -1,0 +1,50 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: prometheus-clickhouse
+
+resources:
+  - namespace.yaml
+  - clickhouse.yaml
+  - squirreldb.yaml
+  - generator.yaml
+  - prometheus-backend.yaml
+  - prometheus-writer.yaml
+  - prometheus-reference.yaml
+  - grafana.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: prometheus-clickhouse
+    includeSelectors: false
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: clickhouse-config
+    files:
+      - config/config.xml
+      - config/users.xml
+      - config/init.sql
+  - name: generator-script
+    files:
+      - config/generator.py
+  - name: prometheus-backend-config
+    files:
+      - config/prometheus-backend.yml
+  - name: prometheus-writer-config
+    files:
+      - config/prometheus-writer.yml
+  - name: prometheus-reference-config
+    files:
+      - config/prometheus-reference.yml
+  - name: grafana-datasources
+    files:
+      - config/datasources.yml
+  - name: grafana-dashboards-provisioning
+    files:
+      - config/dashboards.yml
+  - name: grafana-dashboards
+    files:
+      - config/dashboards/backend-health.json
+      - config/dashboards/clickhouse-exploration.json

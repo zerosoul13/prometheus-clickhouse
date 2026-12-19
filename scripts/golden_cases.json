@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "description": "PromQL correctness cases comparing plain Prometheus against the ClickHouse-backed read path.",
+  "cases": [
+    {
+      "id": "instant_selector_all",
+      "kind": "instant",
+      "description": "Multi-series instant selector returns every gauge series.",
+      "expr": "gold_gauge{golden_run=\"{run}\"}"
+    },
+    {
+      "id": "instant_exact_match",
+      "kind": "instant",
+      "description": "Exact label matcher narrows the selector to one series.",
+      "expr": "gold_gauge{golden_run=\"{run}\",service=\"api\",region=\"us-west\"}"
+    },
+    {
+      "id": "instant_neq_match",
+      "kind": "instant",
+      "description": "Negative equality matcher is evaluated across the stored series.",
+      "expr": "gold_gauge{golden_run=\"{run}\",env!=\"staging\"}"
+    },
+    {
+      "id": "instant_regex_match",
+      "kind": "instant",
+      "description": "Regex label matcher selects both us regions.",
+      "expr": "gold_gauge{golden_run=\"{run}\",region=~\"us-.*\"}"
+    },
+    {
+      "id": "instant_neg_regex_match",
+      "kind": "instant",
+      "description": "Negative regex matcher removes the web service.",
+      "expr": "gold_gauge{golden_run=\"{run}\",service!~\"web\"}"
+    },
+    {
+      "id": "range_selector",
+      "kind": "range",
+      "description": "Range selector returns the expected time series and sample timestamps.",
+      "expr": "gold_gauge{golden_run=\"{run}\",service=\"api\"}",
+      "range_before_seconds": 150,
+      "range_step_seconds": 30
+    },
+    {
+      "id": "rate_counter_1m",
+      "kind": "instant",
+      "description": "rate() over a one-minute window on a monotonic counter.",
+      "expr": "rate(gold_counter_total{golden_run=\"{run}\"}[1m])"
+    },
+    {
+      "id": "rate_counter_with_reset_5m",
+      "kind": "instant",
+      "description": "rate() over a window containing a counter reset.",
+      "expr": "rate(gold_counter_total{golden_run=\"{run}\"}[5m])"
+    },
+    {
+      "id": "increase_counter_2m",
+      "kind": "instant",
+      "description": "increase() over two minutes on the counter series.",
+      "expr": "increase(gold_counter_total{golden_run=\"{run}\"}[2m])"
+    },
+    {
+      "id": "increase_grouped_by_service",
+      "kind": "instant",
+      "description": "sum by (service) over increase() across counter series.",
+      "expr": "sum by (service) (increase(gold_counter_total{golden_run=\"{run}\"}[3m]))"
+    },
+    {
+      "id": "sum_aggregation",
+      "kind": "instant",
+      "description": "Scalar sum over the gauge series.",
+      "expr": "sum(gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "sum_by_service",
+      "kind": "instant",
+      "description": "Grouped sum by service label.",
+      "expr": "sum by (service) (gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "avg_aggregation",
+      "kind": "instant",
+      "description": "Average across the gauge series.",
+      "expr": "avg(gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "count_aggregation",
+      "kind": "instant",
+      "description": "Count of gauge series.",
+      "expr": "count(gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "min_max_binary",
+      "kind": "instant",
+      "description": "Binary arithmetic between two aggregation results.",
+      "expr": "max(gold_gauge{golden_run=\"{run}\"}) - min(gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "topk_2",
+      "kind": "instant",
+      "description": "topk() preserves the highest-valued gauge series.",
+      "expr": "topk(2, gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "comparison_filter",
+      "kind": "instant",
+      "description": "Instant comparison filter keeps gauges above 100.",
+      "expr": "gold_gauge{golden_run=\"{run}\"} > 100"
+    },
+    {
+      "id": "histogram_quantile_90",
+      "kind": "instant",
+      "description": "histogram_quantile(0.90) over classic histogram buckets.",
+      "expr": "histogram_quantile(0.9, sum by (le) (rate(gold_hist_duration_seconds_bucket{golden_run=\"{run}\"}[2m])))"
+    },
+    {
+      "id": "histogram_quantile_50",
+      "kind": "instant",
+      "description": "histogram_quantile(0.50) over classic histogram buckets.",
+      "expr": "histogram_quantile(0.5, sum by (le) (rate(gold_hist_duration_seconds_bucket{golden_run=\"{run}\"}[2m])))"
+    },
+    {
+      "id": "histogram_count_rate",
+      "kind": "instant",
+      "description": "Rate of classic histogram observation count.",
+      "expr": "sum(rate(gold_hist_duration_seconds_count{golden_run=\"{run}\"}[1m]))"
+    },
+    {
+      "id": "offset_1m",
+      "kind": "instant",
+      "description": "Instant selector with offset 1m uses historical samples.",
+      "expr": "gold_gauge{golden_run=\"{run}\"} offset 1m"
+    },
+    {
+      "id": "arithmetic_selector",
+      "kind": "instant",
+      "description": "Arithmetic applied to a remote selector.",
+      "expr": "gold_counter_total{golden_run=\"{run}\"} * 2"
+    },
+    {
+      "id": "label_replace_local",
+      "kind": "instant",
+      "description": "label_replace() over remote samples.",
+      "expr": "label_replace(gold_gauge{golden_run=\"{run}\"}, \"short\", \"$1\", \"service\", \"(.*)\")"
+    },
+    {
+      "id": "timestamp_selector",
+      "kind": "instant",
+      "description": "timestamp() verifies the sample timestamps returned by the backend.",
+      "expr": "timestamp(gold_gauge{golden_run=\"{run}\"})"
+    },
+    {
+      "id": "last_over_time_30s",
+      "kind": "instant",
+      "description": "last_over_time() over a 30s range vector.",
+      "expr": "last_over_time(gold_gauge{golden_run=\"{run}\"}[30s])"
+    },
+    {
+      "id": "avg_over_time_1m",
+      "kind": "instant",
+      "description": "avg_over_time() over a one-minute range vector.",
+      "expr": "avg_over_time(gold_gauge{golden_run=\"{run}\"}[1m])"
+    },
+    {
+      "id": "delta_gauge_2m",
+      "kind": "instant",
+      "description": "delta() over a two-minute window on the gauges.",
+      "expr": "delta(gold_gauge{golden_run=\"{run}\"}[2m])"
+    },
+    {
+      "id": "vector_matching_division",
+      "kind": "instant",
+      "description": "Binary vector matching between two counter label sets.",
+      "expr": "gold_counter_total{golden_run=\"{run}\",status=\"200\"} / on(service, instance) gold_counter_total{golden_run=\"{run}\",status=\"500\"}"
+    },
+    {
+      "id": "range_sum_rate",
+      "kind": "range",
+      "description": "Range query evaluating sum(rate(...)) over two minutes.",
+      "expr": "sum(rate(gold_counter_total{golden_run=\"{run}\"}[1m]))",
+      "range_before_seconds": 120,
+      "range_step_seconds": 30
+    },
+    {
+      "id": "absent_missing_metric",
+      "kind": "instant",
+      "description": "absent() over a metric that does not exist returns 1.",
+      "expr": "absent(gold_definitely_missing{golden_run=\"{run}\"})"
+    }
+  ]
+}
+

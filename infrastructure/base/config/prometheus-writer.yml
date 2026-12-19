@@ -1,0 +1,43 @@
+global:
+  scrape_interval: 2s
+  scrape_timeout: 1500ms
+  evaluation_interval: 15s
+
+remote_write:
+  - url: http://squirreldb:9201/api/v1/write
+    remote_timeout: 30s
+    queue_config:
+      capacity: 20000
+      min_shards: 1
+      max_shards: 50
+      max_samples_per_send: 5000
+      batch_send_deadline: 2s
+      min_backoff: 100ms
+      max_backoff: 5s
+
+scrape_configs:
+  - job_name: prometheus-writer
+    scrape_interval: 5s
+    static_configs:
+      - targets: ["prometheus-writer:9090"]
+  - job_name: prometheus-backend
+    scrape_interval: 5s
+    static_configs:
+      - targets: ["prometheus:9090"]
+  - job_name: squirreldb
+    scrape_interval: 5s
+    static_configs:
+      - targets: ["squirreldb:9201"]
+  - job_name: clickhouse
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["clickhouse:9363"]
+  - job_name: grafana
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["grafana:3000"]
+  - job_name: generator
+    scrape_interval: 2s
+    static_configs:
+      - targets: ["generator:8080"]
+

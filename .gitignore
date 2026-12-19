@@ -1,0 +1,10 @@
+.runtime/
+.work/
+.env
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+bench/results/quick.*
+bench/results/ci.*
+

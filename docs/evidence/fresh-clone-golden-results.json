@@ -1,0 +1,2084 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-19T22:34:56Z",
+  "run": "e193324396",
+  "duration_seconds": 0.93,
+  "host": {
+    "hostname": "82a8b12b1fa9",
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu_model": "AMD Ryzen 7 5700G with Radeon Graphics",
+    "logical_cpus": 16,
+    "memory_total_bytes": 31486492672,
+    "python": "3.13.5",
+    "loadavg": [
+      2.44921875,
+      2.73388671875,
+      3.173828125
+    ],
+    "disk": {
+      "total_bytes": 269427478528,
+      "free_bytes": 9289945088,
+      "used_bytes": 246376861696
+    }
+  },
+  "versions": {
+    "schema": 1,
+    "generated_at": "2026-12-19",
+    "images": {
+      "clickhouse": {
+        "ref": "clickhouse/clickhouse-server:26.8.70.13@sha256:1412fa78a67352fd3d919534800ae3323ea40019e70c7a834a25930de89c082b",
+        "version": "26.8.70.13",
+        "digest": "sha256:1412fa78a67352fd3d919534800ae3323ea40019e70c7a834a25930de89c082b"
+      },
+      "prometheus": {
+        "ref": "prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "version": "v3.17.0",
+        "digest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      },
+      "grafana": {
+        "ref": "grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+        "version": "13.4.0",
+        "digest": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+      },
+      "squirreldb": {
+        "ref": "bleemeo/squirreldb:26.11.26.075258@sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764",
+        "version": "26.11.26.075258",
+        "digest": "sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764"
+      },
+      "python": {
+        "ref": "python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534",
+        "version": "3.13-slim",
+        "digest": "sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534"
+      }
+    },
+    "grafana_plugin": {
+      "id": "grafana-clickhouse-datasource",
+      "version": "4.26.0",
+      "url": "https://grafana.com/api/plugins/grafana-clickhouse-datasource/versions/4.26.0/download",
+      "sha256": "1aa7dd5cdb6aaceeb10889aa2accebd64bb6af6b0ff451ced8c8cce15dd3981f"
+    },
+    "native": {
+      "clickhouse": {
+        "version": "26.8.70.13",
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-26.8.70.13-amd64.tgz",
+        "archive_sha512": "6c40e1631dc5898f5e51ce0a1c0e9156edbc5b23311cbcfa8f7e7246725310a0639cb7ed536d3f3f5523d458ad0c5924538ff17089e5069457210a7f1ab2cdd8",
+        "binary_sha256": "bb3652d9165f29aa964a6bf81ff2cd951ca7c4bd9978fc8058363fbce2ac6336"
+      },
+      "prometheus": {
+        "version": "3.17.0",
+        "url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz",
+        "archive_sha256": "9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427",
+        "binary_sha256": "5c1b9190ffd8ef8f094d47237699886995c3783fd14db1bb93c3092394b998ca",
+        "promtool_sha256": "45a75c8a8e24b3eb2778110ab21ead3c896c6fa2a2b5cf7ebdfd7e695f0d13ed"
+      },
+      "grafana": {
+        "version": "13.4.0",
+        "url": "https://dl.grafana.com/oss/release/grafana-13.4.0.linux-amd64.tar.gz",
+        "archive_sha256": "536489fe267a1679697abd4b389223e0ed3a58a94837590ca4cf422ffe8c8d23",
+        "binary_sha256": "9416d16f2e4f050f13d2f1ce73e24374c4538e9f4f375e4ad2411e346187bd99"
+      },
+      "squirreldb": {
+        "version": "26.11.26.075258",
+        "url": "https://github.com/bleemeo/squirreldb/releases/download/26.11.26.075258/squirreldb-linux_x86_64.bin",
+        "binary_sha256": "5d9adf5637cfe35d32cb302696ad6145b39c5b47f643184675c309227a3129c5"
+      },
+      "kubectl": {
+        "version": "1.31.1",
+        "url": "https://dl.k8s.io/release/v1.31.1/bin/linux/amd64/kubectl",
+        "binary_sha256": "57b514a7facce4ee62c93b8dc21fda8cf62ef3fed22e44ffc9d167eab843b2ae"
+      },
+      "kubeconform": {
+        "version": "0.8.0",
+        "url": "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz",
+        "archive_sha256": "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883",
+        "binary_sha256": "457722b36e98d7bdbc91525e594951ef5d7ea3a29da2d13b9b28a2fb8a5097b7"
+      }
+    }
+  },
+  "endpoints": {
+    "reference": "http://127.0.0.1:19092",
+    "subject": "http://127.0.0.1:19090",
+    "reference_write": "http://127.0.0.1:19092/api/v1/write",
+    "subject_write": "http://127.0.0.1:9201/api/v1/write",
+    "clickhouse": "http://127.0.0.1:8123",
+    "squirreldb": "http://127.0.0.1:9201"
+  },
+  "tolerance": {
+    "absolute": 1e-06,
+    "relative": 1e-06
+  },
+  "dataset": {
+    "t_end": 1797719610,
+    "step_seconds": 10,
+    "series": 15,
+    "samples_per_series": 31,
+    "total_samples": 465,
+    "remote_write": {
+      "reference": {
+        "url": "http://127.0.0.1:19092/api/v1/write",
+        "status": 204,
+        "elapsed_ms": 11.47
+      },
+      "subject": {
+        "url": "http://127.0.0.1:9201/api/v1/write",
+        "status": 204,
+        "elapsed_ms": 1.17
+      }
+    },
+    "clickhouse_rows_observed": 465,
+    "clickhouse_unique_rows_observed": 465,
+    "clickhouse_wait_seconds": 0.51,
+    "clickhouse_ready": true,
+    "backend_ready": true
+  },
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "excluded": 0
+  },
+  "cases": [
+    {
+      "id": "instant_selector_all",
+      "description": "Multi-series instant selector returns every gauge series.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.19,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ]
+    },
+    {
+      "id": "instant_exact_match",
+      "description": "Exact label matcher narrows the selector to one series.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\",service=\"api\",region=\"us-west\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.67,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ]
+    },
+    {
+      "id": "instant_neq_match",
+      "description": "Negative equality matcher is evaluated across the stored series.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\",env!=\"staging\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.01,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ]
+    },
+    {
+      "id": "instant_regex_match",
+      "description": "Regex label matcher selects both us regions.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\",region=~\"us-.*\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 10.9,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ]
+    },
+    {
+      "id": "instant_neg_regex_match",
+      "description": "Negative regex matcher removes the web service.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\",service!~\"web\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 10.95,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        }
+      ]
+    },
+    {
+      "id": "range_selector",
+      "description": "Range selector returns the expected time series and sample timestamps.",
+      "kind": "range",
+      "expr": "gold_gauge{golden_run=\"e193324396\",service=\"api\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.17,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "max_timestamp_difference_seconds": 0.0,
+        "mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "values": [
+            [
+              1797719460.0,
+              57.5
+            ],
+            [
+              1797719490.0,
+              65.0
+            ],
+            [
+              1797719520.0,
+              72.5
+            ],
+            [
+              1797719550.0,
+              80.0
+            ],
+            [
+              1797719580.0,
+              87.5
+            ],
+            [
+              1797719610.0,
+              95.0
+            ]
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "values": [
+            [
+              1797719460.0,
+              98.0
+            ],
+            [
+              1797719490.0,
+              101.6
+            ],
+            [
+              1797719520.0,
+              105.2
+            ],
+            [
+              1797719550.0,
+              108.8
+            ],
+            [
+              1797719580.0,
+              112.4
+            ],
+            [
+              1797719610.0,
+              116.0
+            ]
+          ]
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "values": [
+            [
+              1797719460.0,
+              57.5
+            ],
+            [
+              1797719490.0,
+              65.0
+            ],
+            [
+              1797719520.0,
+              72.5
+            ],
+            [
+              1797719550.0,
+              80.0
+            ],
+            [
+              1797719580.0,
+              87.5
+            ],
+            [
+              1797719610.0,
+              95.0
+            ]
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "values": [
+            [
+              1797719460.0,
+              98.0
+            ],
+            [
+              1797719490.0,
+              101.6
+            ],
+            [
+              1797719520.0,
+              105.2
+            ],
+            [
+              1797719550.0,
+              108.8
+            ],
+            [
+              1797719580.0,
+              112.4
+            ],
+            [
+              1797719610.0,
+              116.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate_counter_1m",
+      "description": "rate() over a one-minute window on a monotonic counter.",
+      "kind": "instant",
+      "expr": "rate(gold_counter_total{golden_run=\"e193324396\"}[1m])",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 13.2,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.3
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.1
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.5
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.3
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.1
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "rate_counter_with_reset_5m",
+      "description": "rate() over a window containing a counter reset.",
+      "kind": "instant",
+      "expr": "rate(gold_counter_total{golden_run=\"e193324396\"}[5m])",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 20.86,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.2931034482758621
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.1
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.5000000000000001
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.2931034482758621
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.1
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.5000000000000001
+        }
+      ]
+    },
+    {
+      "id": "increase_counter_2m",
+      "description": "increase() over two minutes on the counter series.",
+      "kind": "instant",
+      "expr": "increase(gold_counter_total{golden_run=\"e193324396\"}[2m])",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 14.73,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 36.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 12.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 59.99999999999999
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 36.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 12.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 59.99999999999999
+        }
+      ]
+    },
+    {
+      "id": "increase_grouped_by_service",
+      "description": "sum by (service) over increase() across counter series.",
+      "kind": "instant",
+      "expr": "sum by (service) (increase(gold_counter_total{golden_run=\"e193324396\"}[3m]))",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.96,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 72.0
+        },
+        {
+          "metric": {
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 90.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 72.0
+        },
+        {
+          "metric": {
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 90.0
+        }
+      ]
+    },
+    {
+      "id": "sum_aggregation",
+      "description": "Scalar sum over the gauge series.",
+      "kind": "instant",
+      "expr": "sum(gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.77,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 316.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 316.0
+        }
+      ]
+    },
+    {
+      "id": "sum_by_service",
+      "description": "Grouped sum by service label.",
+      "kind": "instant",
+      "expr": "sum by (service) (gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.15,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 211.0
+        },
+        {
+          "metric": {
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 211.0
+        },
+        {
+          "metric": {
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ]
+    },
+    {
+      "id": "avg_aggregation",
+      "description": "Average across the gauge series.",
+      "kind": "instant",
+      "expr": "avg(gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.4,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 105.33333333333333
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 105.33333333333333
+        }
+      ]
+    },
+    {
+      "id": "count_aggregation",
+      "description": "Count of gauge series.",
+      "kind": "instant",
+      "expr": "count(gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.13,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 3.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 3.0
+        }
+      ]
+    },
+    {
+      "id": "min_max_binary",
+      "description": "Binary arithmetic between two aggregation results.",
+      "kind": "instant",
+      "expr": "max(gold_gauge{golden_run=\"e193324396\"}) - min(gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 22.2,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 21.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 21.0
+        }
+      ]
+    },
+    {
+      "id": "topk_2",
+      "description": "topk() preserves the highest-valued gauge series.",
+      "kind": "instant",
+      "expr": "topk(2, gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.77,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ]
+    },
+    {
+      "id": "comparison_filter",
+      "description": "Instant comparison filter keeps gauges above 100.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\"} > 100",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.94,
+      "comparison": {
+        "passed": true,
+        "reference_series": 2,
+        "subject_series": 2,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ]
+    },
+    {
+      "id": "histogram_quantile_90",
+      "description": "histogram_quantile(0.90) over classic histogram buckets.",
+      "kind": "instant",
+      "expr": "histogram_quantile(0.9, sum by (le) (rate(gold_hist_duration_seconds_bucket{golden_run=\"e193324396\"}[2m])))",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 14.16,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 0.7500000000000001
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 0.7500000000000001
+        }
+      ]
+    },
+    {
+      "id": "histogram_quantile_50",
+      "description": "histogram_quantile(0.50) over classic histogram buckets.",
+      "kind": "instant",
+      "expr": "histogram_quantile(0.5, sum by (le) (rate(gold_hist_duration_seconds_bucket{golden_run=\"e193324396\"}[2m])))",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 13.31,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 0.17500000000000002
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 0.17500000000000002
+        }
+      ]
+    },
+    {
+      "id": "histogram_count_rate",
+      "description": "Rate of classic histogram observation count.",
+      "kind": "instant",
+      "expr": "sum(rate(gold_hist_duration_seconds_count{golden_run=\"e193324396\"}[1m]))",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.2,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 0.5
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "timestamp": 1797719610.0,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "offset_1m",
+      "description": "Instant selector with offset 1m uses historical samples.",
+      "kind": "instant",
+      "expr": "gold_gauge{golden_run=\"e193324396\"} offset 1m",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.75,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 80.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 108.8
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 87.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 80.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 108.8
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 87.0
+        }
+      ]
+    },
+    {
+      "id": "arithmetic_selector",
+      "description": "Arithmetic applied to a remote selector.",
+      "kind": "instant",
+      "expr": "gold_counter_total{golden_run=\"e193324396\"} * 2",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 10.92,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 134.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 160.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 700.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 134.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "a",
+            "service": "api",
+            "status": "500"
+          },
+          "timestamp": 1797719610.0,
+          "value": 160.0
+        },
+        {
+          "metric": {
+            "golden_run": "e193324396",
+            "instance": "b",
+            "service": "web",
+            "status": "200"
+          },
+          "timestamp": 1797719610.0,
+          "value": 700.0
+        }
+      ]
+    },
+    {
+      "id": "label_replace_local",
+      "description": "label_replace() over remote samples.",
+      "kind": "instant",
+      "expr": "label_replace(gold_gauge{golden_run=\"e193324396\"}, \"short\", \"$1\", \"service\", \"(.*)\")",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.05,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api",
+            "short": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api",
+            "short": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web",
+            "short": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api",
+            "short": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api",
+            "short": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web",
+            "short": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ]
+    },
+    {
+      "id": "timestamp_selector",
+      "description": "timestamp() verifies the sample timestamps returned by the backend.",
+      "kind": "instant",
+      "expr": "timestamp(gold_gauge{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.58,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1797719610.0
+        },
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1797719610.0
+        },
+        {
+          "metric": {
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1797719610.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1797719610.0
+        },
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1797719610.0
+        },
+        {
+          "metric": {
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1797719610.0
+        }
+      ]
+    },
+    {
+      "id": "last_over_time_30s",
+      "description": "last_over_time() over a 30s range vector.",
+      "kind": "instant",
+      "expr": "last_over_time(gold_gauge{golden_run=\"e193324396\"}[30s])",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 11.11,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 95.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 116.0
+        },
+        {
+          "metric": {
+            "__name__": "gold_gauge",
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 105.0
+        }
+      ]
+    },
+    {
+      "id": "avg_over_time_1m",
+      "description": "avg_over_time() over a one-minute range vector.",
+      "kind": "instant",
+      "expr": "avg_over_time(gold_gauge{golden_run=\"e193324396\"}[1m])",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 13.03,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 88.75
+        },
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 113.0
+        },
+        {
+          "metric": {
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 97.5
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 88.75
+        },
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 113.0
+        },
+        {
+          "metric": {
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 97.5
+        }
+      ]
+    },
+    {
+      "id": "delta_gauge_2m",
+      "description": "delta() over a two-minute window on the gauges.",
+      "kind": "instant",
+      "expr": "delta(gold_gauge{golden_run=\"e193324396\"}[2m])",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 12.75,
+      "comparison": {
+        "passed": true,
+        "reference_series": 3,
+        "subject_series": 3,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 29.999999999999996
+        },
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 14.400000000000002
+        },
+        {
+          "metric": {
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 36.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-east",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 29.999999999999996
+        },
+        {
+          "metric": {
+            "env": "prod",
+            "golden_run": "e193324396",
+            "region": "us-west",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 14.400000000000002
+        },
+        {
+          "metric": {
+            "env": "staging",
+            "golden_run": "e193324396",
+            "region": "eu",
+            "service": "web"
+          },
+          "timestamp": 1797719610.0,
+          "value": 36.0
+        }
+      ]
+    },
+    {
+      "id": "vector_matching_division",
+      "description": "Binary vector matching between two counter label sets.",
+      "kind": "instant",
+      "expr": "gold_counter_total{golden_run=\"e193324396\",status=\"200\"} / on(service, instance) gold_counter_total{golden_run=\"e193324396\",status=\"500\"}",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 20.65,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "instance": "a",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.8375
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "instance": "a",
+            "service": "api"
+          },
+          "timestamp": 1797719610.0,
+          "value": 0.8375
+        }
+      ]
+    },
+    {
+      "id": "range_sum_rate",
+      "description": "Range query evaluating sum(rate(...)) over two minutes.",
+      "kind": "range",
+      "expr": "sum(rate(gold_counter_total{golden_run=\"e193324396\"}[1m]))",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 13.49,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "max_timestamp_difference_seconds": 0.0,
+        "mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {},
+          "values": [
+            [
+              1797719490.0,
+              0.9
+            ],
+            [
+              1797719520.0,
+              0.9
+            ],
+            [
+              1797719550.0,
+              0.9
+            ],
+            [
+              1797719580.0,
+              0.9
+            ],
+            [
+              1797719610.0,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "subject": [
+        {
+          "metric": {},
+          "values": [
+            [
+              1797719490.0,
+              0.9
+            ],
+            [
+              1797719520.0,
+              0.9
+            ],
+            [
+              1797719550.0,
+              0.9
+            ],
+            [
+              1797719580.0,
+              0.9
+            ],
+            [
+              1797719610.0,
+              0.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "absent_missing_metric",
+      "description": "absent() over a metric that does not exist returns 1.",
+      "kind": "instant",
+      "expr": "absent(gold_definitely_missing{golden_run=\"e193324396\"})",
+      "status": "pass",
+      "note": null,
+      "duration_ms": 6.85,
+      "comparison": {
+        "passed": true,
+        "reference_series": 1,
+        "subject_series": 1,
+        "missing_series": [],
+        "extra_series": [],
+        "max_absolute_difference": 0.0,
+        "value_mismatches": []
+      },
+      "reference": [
+        {
+          "metric": {
+            "golden_run": "e193324396"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1.0
+        }
+      ],
+      "subject": [
+        {
+          "metric": {
+            "golden_run": "e193324396"
+          },
+          "timestamp": 1797719610.0,
+          "value": 1.0
+        }
+      ]
+    }
+  ]
+}

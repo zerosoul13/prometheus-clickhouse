@@ -1,0 +1,2048 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-19T22:35:30Z",
+  "run": "ce671fd74c",
+  "duration_seconds": 34.2,
+  "host": {
+    "hostname": "82a8b12b1fa9",
+    "os": "Linux",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu_model": "AMD Ryzen 7 5700G with Radeon Graphics",
+    "logical_cpus": 16,
+    "memory_total_bytes": 31486492672,
+    "python": "3.13.5",
+    "loadavg": [
+      2.4931640625,
+      2.7119140625,
+      3.15234375
+    ],
+    "disk": {
+      "total_bytes": 269427478528,
+      "free_bytes": 9228988416,
+      "used_bytes": 246437818368
+    }
+  },
+  "versions": {
+    "schema": 1,
+    "generated_at": "2026-12-19",
+    "images": {
+      "clickhouse": {
+        "ref": "clickhouse/clickhouse-server:26.8.70.13@sha256:1412fa78a67352fd3d919534800ae3323ea40019e70c7a834a25930de89c082b",
+        "version": "26.8.70.13",
+        "digest": "sha256:1412fa78a67352fd3d919534800ae3323ea40019e70c7a834a25930de89c082b"
+      },
+      "prometheus": {
+        "ref": "prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "version": "v3.17.0",
+        "digest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      },
+      "grafana": {
+        "ref": "grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+        "version": "13.4.0",
+        "digest": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+      },
+      "squirreldb": {
+        "ref": "bleemeo/squirreldb:26.11.26.075258@sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764",
+        "version": "26.11.26.075258",
+        "digest": "sha256:277eef37091105b28e905355d2ee6c96c79127ab074b6bdf5200e1ca71a05764"
+      },
+      "python": {
+        "ref": "python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534",
+        "version": "3.13-slim",
+        "digest": "sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534"
+      }
+    },
+    "grafana_plugin": {
+      "id": "grafana-clickhouse-datasource",
+      "version": "4.26.0",
+      "url": "https://grafana.com/api/plugins/grafana-clickhouse-datasource/versions/4.26.0/download",
+      "sha256": "1aa7dd5cdb6aaceeb10889aa2accebd64bb6af6b0ff451ced8c8cce15dd3981f"
+    },
+    "native": {
+      "clickhouse": {
+        "version": "26.8.70.13",
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-26.8.70.13-amd64.tgz",
+        "archive_sha512": "6c40e1631dc5898f5e51ce0a1c0e9156edbc5b23311cbcfa8f7e7246725310a0639cb7ed536d3f3f5523d458ad0c5924538ff17089e5069457210a7f1ab2cdd8",
+        "binary_sha256": "bb3652d9165f29aa964a6bf81ff2cd951ca7c4bd9978fc8058363fbce2ac6336"
+      },
+      "prometheus": {
+        "version": "3.17.0",
+        "url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz",
+        "archive_sha256": "9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427",
+        "binary_sha256": "5c1b9190ffd8ef8f094d47237699886995c3783fd14db1bb93c3092394b998ca",
+        "promtool_sha256": "45a75c8a8e24b3eb2778110ab21ead3c896c6fa2a2b5cf7ebdfd7e695f0d13ed"
+      },
+      "grafana": {
+        "version": "13.4.0",
+        "url": "https://dl.grafana.com/oss/release/grafana-13.4.0.linux-amd64.tar.gz",
+        "archive_sha256": "536489fe267a1679697abd4b389223e0ed3a58a94837590ca4cf422ffe8c8d23",
+        "binary_sha256": "9416d16f2e4f050f13d2f1ce73e24374c4538e9f4f375e4ad2411e346187bd99"
+      },
+      "squirreldb": {
+        "version": "26.11.26.075258",
+        "url": "https://github.com/bleemeo/squirreldb/releases/download/26.11.26.075258/squirreldb-linux_x86_64.bin",
+        "binary_sha256": "5d9adf5637cfe35d32cb302696ad6145b39c5b47f643184675c309227a3129c5"
+      },
+      "kubectl": {
+        "version": "1.31.1",
+        "url": "https://dl.k8s.io/release/v1.31.1/bin/linux/amd64/kubectl",
+        "binary_sha256": "57b514a7facce4ee62c93b8dc21fda8cf62ef3fed22e44ffc9d167eab843b2ae"
+      },
+      "kubeconform": {
+        "version": "0.8.0",
+        "url": "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz",
+        "archive_sha256": "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883",
+        "binary_sha256": "457722b36e98d7bdbc91525e594951ef5d7ea3a29da2d13b9b28a2fb8a5097b7"
+      }
+    }
+  },
+  "endpoints": {
+    "clickhouse": "http://127.0.0.1:8123",
+    "clickhouse_metrics": "http://127.0.0.1:9363",
+    "squirreldb": "http://127.0.0.1:9201",
+    "prometheus_backend": "http://127.0.0.1:19090",
+    "prometheus_writer": "http://127.0.0.1:19091",
+    "prometheus_reference": "http://127.0.0.1:19092",
+    "grafana": "http://127.0.0.1:13300",
+    "generator": "http://127.0.0.1:18090",
+    "supervisor": "http://127.0.0.1:18099"
+  },
+  "services": {
+    "clickhouse": {
+      "url": "http://127.0.0.1:8123/ping",
+      "status": 200,
+      "body": "Ok.\n"
+    },
+    "squirreldb": {
+      "url": "http://127.0.0.1:9201/ready",
+      "status": 200,
+      "body": "Ready\n"
+    },
+    "generator": {
+      "url": "http://127.0.0.1:18090/healthz",
+      "status": 200,
+      "body": "{\"status\": \"ok\", \"profile\": \"live\", \"series\": 51}"
+    },
+    "grafana": {
+      "url": "http://127.0.0.1:13300/api/health",
+      "status": 200,
+      "body": "{\n  \"database\": \"ok\",\n  \"version\": \"13.4.0\",\n  \"commit\": \"e360c799eda31299e1a21c9c4054af28750ded35\"\n}"
+    },
+    "prometheus-backend": {
+      "url": "http://127.0.0.1:19090/-/ready",
+      "status": 200,
+      "body": "Prometheus Server is Ready.\n"
+    },
+    "prometheus-writer": {
+      "url": "http://127.0.0.1:19091/-/ready",
+      "status": 200,
+      "body": "Prometheus Server is Ready.\n"
+    },
+    "prometheus-reference": {
+      "url": "http://127.0.0.1:19092/-/ready",
+      "status": 200,
+      "body": "Prometheus Server is Ready.\n"
+    }
+  },
+  "probe": {
+    "run": "ce671fd74c",
+    "remote_write": {
+      "url": "http://127.0.0.1:19091/api/v1/write",
+      "status": 204,
+      "elapsed_ms": 0.88,
+      "timestamp_ms": 1797719696496
+    },
+    "clickhouse": {
+      "rows": 1,
+      "max_value": 42.0
+    },
+    "backend_remote_read": {
+      "result_type": "vector",
+      "value": 42.0,
+      "labels": {
+        "__name__": "verify_probe_total",
+        "verify_run": "ce671fd74c"
+      }
+    },
+    "writer_local_query": {
+      "value": 42.0,
+      "series": 1
+    },
+    "squirreldb_query": {
+      "status": 200,
+      "payload": {
+        "status": "success",
+        "data": {
+          "resultType": "vector",
+          "result": [
+            {
+              "metric": {
+                "__name__": "verify_probe_total",
+                "verify_run": "ce671fd74c"
+              },
+              "value": [
+                1797719697.025,
+                "42"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "adapter": {
+    "before": {
+      "squirreldb_clickhouse_reachable_nodes": 1.0,
+      "squirreldb_clickhouse_ready_nodes": 1.0,
+      "squirreldb_clickhouse_wal_length": 465.0,
+      "squirreldb_clickhouse_flush_points_total": 465.0,
+      "squirreldb_clickhouse_flush_errors_total": 0.0,
+      "squirreldb_clickhouse_wal_dropped_points_total": 0.0,
+      "squirreldb_clickhouse_wal_backpressure_total": 0.0
+    },
+    "after": {
+      "squirreldb_clickhouse_reachable_nodes": 1.0,
+      "squirreldb_clickhouse_ready_nodes": 1.0,
+      "squirreldb_clickhouse_wal_length": 1.0,
+      "squirreldb_clickhouse_flush_points_total": 466.0,
+      "squirreldb_clickhouse_flush_errors_total": 0.0,
+      "squirreldb_clickhouse_wal_dropped_points_total": 0.0,
+      "squirreldb_clickhouse_wal_backpressure_total": 0.0
+    },
+    "flush_points_delta": 1.0,
+    "flush_errors_delta": 0.0,
+    "wal_dropped_delta": 0.0
+  },
+  "scrape_path": {
+    "series": 12,
+    "latest_sample_timestamp": 1797719701.107,
+    "age_seconds": 2.55
+  },
+  "datasources": {
+    "configured": [
+      "clickhouse",
+      "prometheus"
+    ],
+    "prometheus": {
+      "status_code": 200,
+      "health": {
+        "details": {
+          "application": "Prometheus",
+          "features": {
+            "rulerApiEnabled": false
+          }
+        },
+        "message": "Successfully queried the Prometheus API.",
+        "status": "OK"
+      },
+      "type": "prometheus"
+    },
+    "clickhouse": {
+      "status_code": 200,
+      "health": {
+        "message": "Data source is working",
+        "status": "OK"
+      },
+      "type": "grafana-clickhouse-datasource"
+    }
+  },
+  "dashboards": {
+    "prometheus-clickhouse-health": {
+      "provisioned": true,
+      "panels": [
+        {
+          "panel_id": 1,
+          "title": "Service Up",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 6,
+              "values": 12,
+              "non_null_values": 12
+            }
+          ]
+        },
+        {
+          "panel_id": 2,
+          "title": "Demo Request Rate",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 3,
+          "title": "Generator Target Series",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 4,
+          "title": "Active Series",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 5,
+          "title": "Remote Write and Insert Throughput",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "B",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "C",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 6,
+          "title": "Adapter Lag and Write Errors",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "B",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "C",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "D",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            }
+          ]
+        },
+        {
+          "panel_id": 7,
+          "title": "Remote Read Latency (p50 / p95 / p99)",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "B",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "C",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            }
+          ]
+        },
+        {
+          "panel_id": 8,
+          "title": "Remote Read and ClickHouse Query Rate",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            },
+            {
+              "ref_id": "B",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 9,
+          "title": "Process CPU by Job",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 4,
+              "values": 14,
+              "non_null_values": 14
+            }
+          ]
+        },
+        {
+          "panel_id": 10,
+          "title": "Process RSS by Job",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 4,
+              "values": 18,
+              "non_null_values": 18
+            }
+          ]
+        },
+        {
+          "panel_id": 11,
+          "title": "ClickHouse Memory",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            }
+          ]
+        },
+        {
+          "panel_id": 12,
+          "title": "ClickHouse Disk Used",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            }
+          ]
+        },
+        {
+          "panel_id": 13,
+          "title": "ClickHouse Table Compression Ratio",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 4,
+              "non_null_values": 4
+            }
+          ]
+        },
+        {
+          "panel_id": 14,
+          "title": "SquirrelDB ClickHouse Ready Nodes",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 15,
+          "title": "SquirrelDB ClickHouse Reachable Nodes",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        },
+        {
+          "panel_id": 16,
+          "title": "SquirrelDB Flush Errors (5m)",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 2,
+              "non_null_values": 2
+            }
+          ]
+        }
+      ],
+      "title": "Prometheus + ClickHouse Backend Health",
+      "panel_count": 16
+    },
+    "prometheus-clickhouse-exploration": {
+      "provisioned": true,
+      "panels": [
+        {
+          "panel_id": 1,
+          "title": "Total Series",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 1,
+              "non_null_values": 1
+            }
+          ]
+        },
+        {
+          "panel_id": 2,
+          "title": "Total Samples",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 1,
+              "non_null_values": 1
+            }
+          ]
+        },
+        {
+          "panel_id": 3,
+          "title": "Metrics Tracked",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 1,
+              "non_null_values": 1
+            }
+          ]
+        },
+        {
+          "panel_id": 4,
+          "title": "Samples Table Size (Compressed)",
+          "type": "stat",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 1,
+              "non_null_values": 1
+            }
+          ]
+        },
+        {
+          "panel_id": 5,
+          "title": "Top Metrics by Cardinality",
+          "type": "table",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 80,
+              "non_null_values": 80
+            }
+          ]
+        },
+        {
+          "panel_id": 6,
+          "title": "Samples per Metric Over Time",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 18,
+              "non_null_values": 11
+            }
+          ]
+        },
+        {
+          "panel_id": 7,
+          "title": "ClickHouse Table Sizes",
+          "type": "table",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 15,
+              "non_null_values": 15
+            }
+          ]
+        },
+        {
+          "panel_id": 8,
+          "title": "Recent Series",
+          "type": "table",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 60,
+              "non_null_values": 60
+            }
+          ]
+        },
+        {
+          "panel_id": 9,
+          "title": "Samples Stored per Minute",
+          "type": "timeseries",
+          "targets": [
+            {
+              "ref_id": "A",
+              "status": 200,
+              "error": null,
+              "frames": 1,
+              "values": 16,
+              "non_null_values": 16
+            }
+          ]
+        }
+      ],
+      "title": "ClickHouse Stored Metrics Exploration",
+      "panel_count": 9
+    }
+  },
+  "summary": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "service:clickhouse",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:8123/ping",
+        "status": 200,
+        "body": "Ok.\n"
+      }
+    },
+    {
+      "name": "service:squirreldb",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:9201/ready",
+        "status": 200,
+        "body": "Ready\n"
+      }
+    },
+    {
+      "name": "service:generator",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:18090/healthz",
+        "status": 200,
+        "body": "{\"status\": \"ok\", \"profile\": \"live\", \"series\": 51}"
+      }
+    },
+    {
+      "name": "service:grafana",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:13300/api/health",
+        "status": 200,
+        "body": "{\n  \"database\": \"ok\",\n  \"version\": \"13.4.0\",\n  \"commit\": \"e360c799eda31299e1a21c9c4054af28750ded35\"\n}"
+      }
+    },
+    {
+      "name": "service:prometheus-backend",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:19090/-/ready",
+        "status": 200,
+        "body": "Prometheus Server is Ready.\n"
+      }
+    },
+    {
+      "name": "service:prometheus-writer",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:19091/-/ready",
+        "status": 200,
+        "body": "Prometheus Server is Ready.\n"
+      }
+    },
+    {
+      "name": "service:prometheus-reference",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:19092/-/ready",
+        "status": 200,
+        "body": "Prometheus Server is Ready.\n"
+      }
+    },
+    {
+      "name": "adapter:metrics_before_probe",
+      "passed": true,
+      "details": {
+        "squirreldb_clickhouse_reachable_nodes": 1.0,
+        "squirreldb_clickhouse_ready_nodes": 1.0,
+        "squirreldb_clickhouse_wal_length": 465.0,
+        "squirreldb_clickhouse_flush_points_total": 465.0,
+        "squirreldb_clickhouse_flush_errors_total": 0.0,
+        "squirreldb_clickhouse_wal_dropped_points_total": 0.0,
+        "squirreldb_clickhouse_wal_backpressure_total": 0.0
+      }
+    },
+    {
+      "name": "write:prometheus_remote_write_receiver",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:19091/api/v1/write",
+        "status": 204,
+        "elapsed_ms": 0.88,
+        "timestamp_ms": 1797719696496
+      }
+    },
+    {
+      "name": "write:clickhouse_row_present",
+      "passed": true,
+      "details": {
+        "rows": 1,
+        "max_value": 42.0
+      }
+    },
+    {
+      "name": "read:prometheus_backend_remote_read",
+      "passed": true,
+      "details": {
+        "result_type": "vector",
+        "value": 42.0,
+        "labels": {
+          "__name__": "verify_probe_total",
+          "verify_run": "ce671fd74c"
+        }
+      }
+    },
+    {
+      "name": "read:prometheus_writer_local_tsdb",
+      "passed": true,
+      "details": {
+        "value": 42.0,
+        "series": 1
+      }
+    },
+    {
+      "name": "read:squirreldb_promql",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "payload": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "__name__": "verify_probe_total",
+                  "verify_run": "ce671fd74c"
+                },
+                "value": [
+                  1797719697.025,
+                  "42"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "adapter:clickhouse_nodes_ready",
+      "passed": true,
+      "details": {
+        "ready_nodes": 1.0,
+        "reachable_nodes": 1.0
+      }
+    },
+    {
+      "name": "adapter:no_flush_errors_during_verify",
+      "passed": true,
+      "details": {
+        "flush_errors_total": 0.0,
+        "flush_errors_delta": 0.0,
+        "wal_dropped_delta": 0.0
+      }
+    },
+    {
+      "name": "adapter:flush_progressed",
+      "passed": true,
+      "details": {
+        "flush_points_delta": 1.0
+      }
+    },
+    {
+      "name": "adapter:post_probe_health",
+      "passed": true,
+      "details": {
+        "before": {
+          "squirreldb_clickhouse_reachable_nodes": 1.0,
+          "squirreldb_clickhouse_ready_nodes": 1.0,
+          "squirreldb_clickhouse_wal_length": 465.0,
+          "squirreldb_clickhouse_flush_points_total": 465.0,
+          "squirreldb_clickhouse_flush_errors_total": 0.0,
+          "squirreldb_clickhouse_wal_dropped_points_total": 0.0,
+          "squirreldb_clickhouse_wal_backpressure_total": 0.0
+        },
+        "after": {
+          "squirreldb_clickhouse_reachable_nodes": 1.0,
+          "squirreldb_clickhouse_ready_nodes": 1.0,
+          "squirreldb_clickhouse_wal_length": 1.0,
+          "squirreldb_clickhouse_flush_points_total": 466.0,
+          "squirreldb_clickhouse_flush_errors_total": 0.0,
+          "squirreldb_clickhouse_wal_dropped_points_total": 0.0,
+          "squirreldb_clickhouse_wal_backpressure_total": 0.0
+        },
+        "flush_points_delta": 1.0,
+        "flush_errors_delta": 0.0,
+        "wal_dropped_delta": 0.0
+      }
+    },
+    {
+      "name": "read:scrape_to_clickhouse_path",
+      "passed": true,
+      "details": {
+        "series": 12,
+        "latest_sample_timestamp": 1797719701.107,
+        "age_seconds": 2.55
+      }
+    },
+    {
+      "name": "read:scrape_path",
+      "passed": true,
+      "details": {
+        "series": 12,
+        "latest_sample_timestamp": 1797719701.107,
+        "age_seconds": 2.55
+      }
+    },
+    {
+      "name": "grafana:datasource:prometheus",
+      "passed": true,
+      "details": {
+        "status_code": 200,
+        "health": {
+          "details": {
+            "application": "Prometheus",
+            "features": {
+              "rulerApiEnabled": false
+            }
+          },
+          "message": "Successfully queried the Prometheus API.",
+          "status": "OK"
+        },
+        "type": "prometheus"
+      }
+    },
+    {
+      "name": "grafana:datasource:clickhouse",
+      "passed": true,
+      "details": {
+        "status_code": 200,
+        "health": {
+          "message": "Data source is working",
+          "status": "OK"
+        },
+        "type": "grafana-clickhouse-datasource"
+      }
+    },
+    {
+      "name": "grafana:datasources",
+      "passed": true,
+      "details": {
+        "configured": [
+          "clickhouse",
+          "prometheus"
+        ],
+        "prometheus": {
+          "status_code": 200,
+          "health": {
+            "details": {
+              "application": "Prometheus",
+              "features": {
+                "rulerApiEnabled": false
+              }
+            },
+            "message": "Successfully queried the Prometheus API.",
+            "status": "OK"
+          },
+          "type": "prometheus"
+        },
+        "clickhouse": {
+          "status_code": 200,
+          "health": {
+            "message": "Data source is working",
+            "status": "OK"
+          },
+          "type": "grafana-clickhouse-datasource"
+        }
+      }
+    },
+    {
+      "name": "grafana:dashboard:prometheus-clickhouse-health:provisioned",
+      "passed": true,
+      "details": {
+        "id": 4214589781860352,
+        "uid": "prometheus-clickhouse-health",
+        "orgId": 1,
+        "title": "Prometheus + ClickHouse Backend Health",
+        "uri": "db/prometheus-2b-clickhouse-backend-health",
+        "url": "/d/prometheus-clickhouse-health/prometheus-2b-clickhouse-backend-health",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [
+          "clickhouse",
+          "prometheus",
+          "squirreldb"
+        ],
+        "isStarred": false,
+        "folderId": 4214589624127488,
+        "folderUid": "fg7sbr7caaha8b",
+        "folderTitle": "Prometheus ClickHouse",
+        "folderUrl": "/dashboards/f/fg7sbr7caaha8b/prometheus-clickhouse",
+        "sortMeta": 0,
+        "isDeleted": false
+      }
+    },
+    {
+      "name": "grafana:dashboard:prometheus-clickhouse-health:fetch",
+      "passed": true,
+      "details": {
+        "title": "Prometheus + ClickHouse Backend Health",
+        "panels": 16
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:1",
+      "passed": true,
+      "details": {
+        "panel_id": 1,
+        "title": "Service Up",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 6,
+            "values": 12,
+            "non_null_values": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:2",
+      "passed": true,
+      "details": {
+        "panel_id": 2,
+        "title": "Demo Request Rate",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:3",
+      "passed": true,
+      "details": {
+        "panel_id": 3,
+        "title": "Generator Target Series",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:4",
+      "passed": true,
+      "details": {
+        "panel_id": 4,
+        "title": "Active Series",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:5",
+      "passed": true,
+      "details": {
+        "panel_id": 5,
+        "title": "Remote Write and Insert Throughput",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "B",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "C",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:6",
+      "passed": true,
+      "details": {
+        "panel_id": 6,
+        "title": "Adapter Lag and Write Errors",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "B",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "C",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "D",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:7",
+      "passed": true,
+      "details": {
+        "panel_id": 7,
+        "title": "Remote Read Latency (p50 / p95 / p99)",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "B",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "C",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:8",
+      "passed": true,
+      "details": {
+        "panel_id": 8,
+        "title": "Remote Read and ClickHouse Query Rate",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          },
+          {
+            "ref_id": "B",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:9",
+      "passed": true,
+      "details": {
+        "panel_id": 9,
+        "title": "Process CPU by Job",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 4,
+            "values": 14,
+            "non_null_values": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:10",
+      "passed": true,
+      "details": {
+        "panel_id": 10,
+        "title": "Process RSS by Job",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 4,
+            "values": 18,
+            "non_null_values": 18
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:11",
+      "passed": true,
+      "details": {
+        "panel_id": 11,
+        "title": "ClickHouse Memory",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:12",
+      "passed": true,
+      "details": {
+        "panel_id": 12,
+        "title": "ClickHouse Disk Used",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:13",
+      "passed": true,
+      "details": {
+        "panel_id": 13,
+        "title": "ClickHouse Table Compression Ratio",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 4,
+            "non_null_values": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:14",
+      "passed": true,
+      "details": {
+        "panel_id": 14,
+        "title": "SquirrelDB ClickHouse Ready Nodes",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:15",
+      "passed": true,
+      "details": {
+        "panel_id": 15,
+        "title": "SquirrelDB ClickHouse Reachable Nodes",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-health:16",
+      "passed": true,
+      "details": {
+        "panel_id": 16,
+        "title": "SquirrelDB Flush Errors (5m)",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 2,
+            "non_null_values": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:dashboard:prometheus-clickhouse-exploration:provisioned",
+      "passed": true,
+      "details": {
+        "id": 4214589899300864,
+        "uid": "prometheus-clickhouse-exploration",
+        "orgId": 1,
+        "title": "ClickHouse Stored Metrics Exploration",
+        "uri": "db/clickhouse-stored-metrics-exploration",
+        "url": "/d/prometheus-clickhouse-exploration/clickhouse-stored-metrics-exploration",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [
+          "clickhouse",
+          "prometheus",
+          "sql"
+        ],
+        "isStarred": false,
+        "folderId": 4214589624127488,
+        "folderUid": "fg7sbr7caaha8b",
+        "folderTitle": "Prometheus ClickHouse",
+        "folderUrl": "/dashboards/f/fg7sbr7caaha8b/prometheus-clickhouse",
+        "sortMeta": 0,
+        "isDeleted": false
+      }
+    },
+    {
+      "name": "grafana:dashboard:prometheus-clickhouse-exploration:fetch",
+      "passed": true,
+      "details": {
+        "title": "ClickHouse Stored Metrics Exploration",
+        "panels": 9
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:1",
+      "passed": true,
+      "details": {
+        "panel_id": 1,
+        "title": "Total Series",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 1,
+            "non_null_values": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:2",
+      "passed": true,
+      "details": {
+        "panel_id": 2,
+        "title": "Total Samples",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 1,
+            "non_null_values": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:3",
+      "passed": true,
+      "details": {
+        "panel_id": 3,
+        "title": "Metrics Tracked",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 1,
+            "non_null_values": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:4",
+      "passed": true,
+      "details": {
+        "panel_id": 4,
+        "title": "Samples Table Size (Compressed)",
+        "type": "stat",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 1,
+            "non_null_values": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:5",
+      "passed": true,
+      "details": {
+        "panel_id": 5,
+        "title": "Top Metrics by Cardinality",
+        "type": "table",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 80,
+            "non_null_values": 80
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:6",
+      "passed": true,
+      "details": {
+        "panel_id": 6,
+        "title": "Samples per Metric Over Time",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 18,
+            "non_null_values": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:7",
+      "passed": true,
+      "details": {
+        "panel_id": 7,
+        "title": "ClickHouse Table Sizes",
+        "type": "table",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 15,
+            "non_null_values": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:8",
+      "passed": true,
+      "details": {
+        "panel_id": 8,
+        "title": "Recent Series",
+        "type": "table",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 60,
+            "non_null_values": 60
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:panel:prometheus-clickhouse-exploration:9",
+      "passed": true,
+      "details": {
+        "panel_id": 9,
+        "title": "Samples Stored per Minute",
+        "type": "timeseries",
+        "targets": [
+          {
+            "ref_id": "A",
+            "status": 200,
+            "error": null,
+            "frames": 1,
+            "values": 16,
+            "non_null_values": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "grafana:dashboards",
+      "passed": true,
+      "details": {
+        "prometheus-clickhouse-health": {
+          "provisioned": true,
+          "panels": [
+            {
+              "panel_id": 1,
+              "title": "Service Up",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 6,
+                  "values": 12,
+                  "non_null_values": 12
+                }
+              ]
+            },
+            {
+              "panel_id": 2,
+              "title": "Demo Request Rate",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 3,
+              "title": "Generator Target Series",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 4,
+              "title": "Active Series",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 5,
+              "title": "Remote Write and Insert Throughput",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "B",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "C",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 6,
+              "title": "Adapter Lag and Write Errors",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "B",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "C",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "D",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                }
+              ]
+            },
+            {
+              "panel_id": 7,
+              "title": "Remote Read Latency (p50 / p95 / p99)",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "B",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "C",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                }
+              ]
+            },
+            {
+              "panel_id": 8,
+              "title": "Remote Read and ClickHouse Query Rate",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                },
+                {
+                  "ref_id": "B",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 9,
+              "title": "Process CPU by Job",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 4,
+                  "values": 14,
+                  "non_null_values": 14
+                }
+              ]
+            },
+            {
+              "panel_id": 10,
+              "title": "Process RSS by Job",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 4,
+                  "values": 18,
+                  "non_null_values": 18
+                }
+              ]
+            },
+            {
+              "panel_id": 11,
+              "title": "ClickHouse Memory",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                }
+              ]
+            },
+            {
+              "panel_id": 12,
+              "title": "ClickHouse Disk Used",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                }
+              ]
+            },
+            {
+              "panel_id": 13,
+              "title": "ClickHouse Table Compression Ratio",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 4,
+                  "non_null_values": 4
+                }
+              ]
+            },
+            {
+              "panel_id": 14,
+              "title": "SquirrelDB ClickHouse Ready Nodes",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 15,
+              "title": "SquirrelDB ClickHouse Reachable Nodes",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            },
+            {
+              "panel_id": 16,
+              "title": "SquirrelDB Flush Errors (5m)",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 2,
+                  "non_null_values": 2
+                }
+              ]
+            }
+          ],
+          "title": "Prometheus + ClickHouse Backend Health",
+          "panel_count": 16
+        },
+        "prometheus-clickhouse-exploration": {
+          "provisioned": true,
+          "panels": [
+            {
+              "panel_id": 1,
+              "title": "Total Series",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 1,
+                  "non_null_values": 1
+                }
+              ]
+            },
+            {
+              "panel_id": 2,
+              "title": "Total Samples",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 1,
+                  "non_null_values": 1
+                }
+              ]
+            },
+            {
+              "panel_id": 3,
+              "title": "Metrics Tracked",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 1,
+                  "non_null_values": 1
+                }
+              ]
+            },
+            {
+              "panel_id": 4,
+              "title": "Samples Table Size (Compressed)",
+              "type": "stat",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 1,
+                  "non_null_values": 1
+                }
+              ]
+            },
+            {
+              "panel_id": 5,
+              "title": "Top Metrics by Cardinality",
+              "type": "table",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 80,
+                  "non_null_values": 80
+                }
+              ]
+            },
+            {
+              "panel_id": 6,
+              "title": "Samples per Metric Over Time",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 18,
+                  "non_null_values": 11
+                }
+              ]
+            },
+            {
+              "panel_id": 7,
+              "title": "ClickHouse Table Sizes",
+              "type": "table",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 15,
+                  "non_null_values": 15
+                }
+              ]
+            },
+            {
+              "panel_id": 8,
+              "title": "Recent Series",
+              "type": "table",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 60,
+                  "non_null_values": 60
+                }
+              ]
+            },
+            {
+              "panel_id": 9,
+              "title": "Samples Stored per Minute",
+              "type": "timeseries",
+              "targets": [
+                {
+                  "ref_id": "A",
+                  "status": 200,
+                  "error": null,
+                  "frames": 1,
+                  "values": 16,
+                  "non_null_values": 16
+                }
+              ]
+            }
+          ],
+          "title": "ClickHouse Stored Metrics Exploration",
+          "panel_count": 9
+        }
+      }
+    }
+  ]
+}

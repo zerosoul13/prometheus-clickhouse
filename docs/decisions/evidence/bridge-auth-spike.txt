@@ -1,0 +1,7 @@
+# Bridge provision against the project ClickHouse (password-protected default user)
+# Command: bridge --clickhouse-dsn=127.0.0.1:9000 provision --file=sql/metrics-naive.sql
+# Binary: bridge built from commit 1d006c4f7915da43e31e3873eff63af755552da6 with Go 1.26.12
+# Bridge commit: 1d006c4f7915da43e31e3873eff63af755552da6
+{"level":"error","error":"code: 516, message: default: Authentication failed: password is incorrect, or there is no user with such name\n\nIf you use ClickHouse Cloud, the password can be reset at https://clickhouse.cloud/\non the settings page for the corresponding service.\n\nIf you have installed ClickHouse and forgot password you can reset it in the configuration file.\nThe password for default user is typically located at /etc/clickhouse-server/users.d/default-password.xml\nand deleting this file will reset the password.\nSee also /etc/clickhouse-server/users.xml on the server where ClickHouse is installed.","time":"2026-12-19T22:17:46Z","message":"failed provisioning"}
+Exiting
+exit_code=0

@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Static validation and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Fetch pinned validation tools
+        run: python3 scripts/bootstrap_native.py --validate-only
+      - name: Run validation suite
+        run: make validate
+      - name: Upload validation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-evidence
+          path: docs/evidence/validation.txt
+
+  live-native:
+    name: Live native stack proof
+    runs-on: ubuntu-latest
+    needs: validate
+    env:
+      STACK_MODE: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Bootstrap pinned native binaries
+        run: make bootstrap
+      - name: Start native stack
+        run: make up
+      - name: Verify live write/read path, golden PromQL, and Grafana panels
+        run: make verify
+      - name: Run baseline load test
+        env:
+          BENCH_ARGS: --scenarios baseline --duration-scale 0.5 --out bench/results/ci.json
+        run: make bench
+      - name: Upload live evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-evidence
+          path: |
+            docs/evidence/
+            bench/results/ci.json
+            bench/results/ci.md
+      - name: Stop native stack
+        if: always()
+        run: make down
