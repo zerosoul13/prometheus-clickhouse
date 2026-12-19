@@ -21,7 +21,7 @@ This runbook covers the native binary stack, Docker Compose, and the Talos/Kuber
 
 - Docker with a reachable daemon.
 - A recent `talosctl` that supports `talosctl cluster create` with the Docker provider.
-- `kubectl` (the bootstrap also installs pinned `kubectl` 1.31.1 under `.runtime/bin`).
+- `kubectl` (optional on the host: `make talos-up`, `make deploy`, and `make k8s-down` fetch the pinned `kubectl` 1.31.1 into `.runtime/bin` if it is missing).
 - Linux amd64 host; roughly 4 CPUs and 8 GiB RAM available to the local Talos cluster and workloads is a practical starting point. The manifests themselves use the requests and limits described under [Sizing](#sizing).
 - The Talos path is implemented and statically validated, but was not live-tested in the build environment because Docker and `talosctl` were unavailable.
 

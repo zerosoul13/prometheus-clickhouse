@@ -10,6 +10,11 @@ ROLLOUT_TIMEOUT="${ROLLOUT_TIMEOUT:-600s}"
 log() { printf '[deploy] %s\n' "$*"; }
 
 if ! command -v kubectl >/dev/null 2>&1; then
+  log "kubectl missing; fetching pinned validation tools"
+  python3 "$ROOT/scripts/bootstrap_native.py" --validate-only
+fi
+
+if ! command -v kubectl >/dev/null 2>&1; then
   echo "[deploy] ERROR: kubectl is required" >&2
   exit 1
 fi

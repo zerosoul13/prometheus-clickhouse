@@ -10,6 +10,11 @@ WORKERS="${TALOS_WORKERS:-1}"
 
 log() { printf '[talos-up] %s\n' "$*"; }
 
+if ! command -v kubectl >/dev/null 2>&1; then
+  log "kubectl missing; fetching pinned validation tools"
+  python3 "$ROOT/scripts/bootstrap_native.py" --validate-only
+fi
+
 for tool in docker talosctl kubectl; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     echo "[talos-up] ERROR: $tool is required to create a Talos cluster" >&2
