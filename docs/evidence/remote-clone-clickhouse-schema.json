@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-19T22:46:01Z",
+  "endpoint": "http://127.0.0.1:8123",
+  "clickhouse_version": "26.8.70.13",
+  "squirreldb_version": "26.11.26.075258",
+  "database": "prometheus",
+  "configured_default_ttl": "720h (30 days); per-row row_ttl_days observed in tsdb_data",
+  "ttl_probe": {
+    "min_ttl_days": 30,
+    "max_ttl_days": 30
+  },
+  "tables": [
+    {
+      "database": "prometheus",
+      "name": "datapoint_input",
+      "engine": "Null",
+      "partition_key": "",
+      "sorting_key": "",
+      "primary_key": "",
+      "total_rows": 0,
+      "total_bytes": 0,
+      "create_table_query": "CREATE TABLE prometheus.datapoint_input (`metric_name` LowCardinality(String), `tenant` LowCardinality(String), `tags` Map(LowCardinality(String), String), `timestamps` Array(DateTime64(3)), `values` Array(Float64), `row_ttl_days` UInt16, `insert_hour` DateTime) ENGINE = `Null`"
+    },
+    {
+      "database": "prometheus",
+      "name": "mutable_label_names",
+      "engine": "ReplacingMergeTree",
+      "partition_key": "",
+      "sorting_key": "tenant, name",
+      "primary_key": "tenant, name",
+      "total_rows": 0,
+      "total_bytes": 0,
+      "create_table_query": "CREATE TABLE prometheus.mutable_label_names (`tenant` LowCardinality(String) CODEC(ZSTD(1)), `name` String, `associated_name` String, `version` DateTime64(3) DEFAULT now64(3)) ENGINE = ReplacingMergeTree(version) ORDER BY (tenant, name) SETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "mutable_label_values",
+      "engine": "ReplacingMergeTree",
+      "partition_key": "",
+      "sorting_key": "tenant, name, value",
+      "primary_key": "tenant, name, value",
+      "total_rows": 0,
+      "total_bytes": 0,
+      "create_table_query": "CREATE TABLE prometheus.mutable_label_values (`tenant` LowCardinality(String) CODEC(ZSTD(1)), `name` String, `value` String, `associated_values` Array(String) CODEC(ZSTD(1)), `version` DateTime64(3) DEFAULT now64(3)) ENGINE = ReplacingMergeTree(version) ORDER BY (tenant, name, value) SETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "mv_datapoint_agg_15m",
+      "engine": "MaterializedView",
+      "partition_key": "",
+      "sorting_key": "",
+      "primary_key": "",
+      "total_rows": null,
+      "total_bytes": null,
+      "create_table_query": "CREATE MATERIALIZED VIEW prometheus.mv_datapoint_agg_15m TO prometheus.tsdb_data_agg_15m (`id` UUID, `tenant` LowCardinality(String), `bucket` DateTime, `min` Float64, `max` Float64, `sum` Float64, `count` UInt64, `last` AggregateFunction(argMin, Float64, UInt16), `row_ttl_days` UInt16) AS SELECT reinterpretAsUUID(sipHash128(metric_name, tenant, tags)) AS id, tenant, toDateTime(toStartOfInterval(timestamp - toIntervalMillisecond(1), toIntervalMinute(15)) + toIntervalMinute(15)) AS bucket, min(value) AS min, max(value) AS max, sum(value) AS sum, count() AS count, argMinState(value, toUInt16(bucket - timestamp)) AS last, max(row_ttl_days) AS row_ttl_days FROM prometheus.datapoint_input ARRAY JOIN timestamps AS timestamp, `values` AS value WHERE NOT isNaN(value) GROUP BY id, tenant, bucket"
+    },
+    {
+      "database": "prometheus",
+      "name": "mv_datapoint_data",
+      "engine": "MaterializedView",
+      "partition_key": "",
+      "sorting_key": "",
+      "primary_key": "",
+      "total_rows": null,
+      "total_bytes": null,
+      "create_table_query": "CREATE MATERIALIZED VIEW prometheus.mv_datapoint_data TO prometheus.tsdb_data (`id` UUID, `tenant` LowCardinality(String), `timestamp` DateTime64(3), `value` Float64, `row_ttl_days` UInt16, `insert_hour` DateTime) AS SELECT reinterpretAsUUID(sipHash128(metric_name, tenant, tags)) AS id, tenant, timestamp, value, row_ttl_days, insert_hour FROM prometheus.datapoint_input ARRAY JOIN timestamps AS timestamp, `values` AS value"
+    },
+    {
+      "database": "prometheus",
+      "name": "state",
+      "engine": "ReplacingMergeTree",
+      "partition_key": "",
+      "sorting_key": "(name)",
+      "primary_key": "(name)",
+      "total_rows": 0,
+      "total_bytes": 0,
+      "create_table_query": "CREATE TABLE prometheus.state (`name` String, `value` String, `version` DateTime64(3) DEFAULT now64(3)) ENGINE = ReplacingMergeTree(version) ORDER BY (name) SETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "telemetry_cluster_id",
+      "engine": "ReplacingMergeTree",
+      "partition_key": "",
+      "sorting_key": "k",
+      "primary_key": "k",
+      "total_rows": 0,
+      "total_bytes": 0,
+      "create_table_query": "CREATE TABLE prometheus.telemetry_cluster_id (`k` String, `cluster_id` String, `version` DateTime64(3) DEFAULT now64(3)) ENGINE = ReplacingMergeTree(version) ORDER BY k SETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "telemetry_node_ids",
+      "engine": "ReplacingMergeTree",
+      "partition_key": "",
+      "sorting_key": "telemetry_id",
+      "primary_key": "telemetry_id",
+      "total_rows": 0,
+      "total_bytes": 0,
+      "create_table_query": "CREATE TABLE prometheus.telemetry_node_ids (`telemetry_id` String, `owner` String, `lease_until` DateTime64(3), `version` DateTime64(3) DEFAULT now64(3)) ENGINE = ReplacingMergeTree(version) ORDER BY telemetry_id SETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "tsdb_data",
+      "engine": "MergeTree",
+      "partition_key": "toStartOfInterval(timestamp, toIntervalDay(7), 'UTC')",
+      "sorting_key": "tenant, id, timestamp",
+      "primary_key": "tenant, id, timestamp",
+      "total_rows": 34967,
+      "total_bytes": 278363,
+      "create_table_query": "CREATE TABLE prometheus.tsdb_data (`id` UUID, `tenant` LowCardinality(String) CODEC(ZSTD(1)), `timestamp` DateTime64(3) CODEC(Delta(8), ZSTD(1)), `value` Float64 CODEC(ZSTD(1)), `row_ttl_days` LowCardinality(UInt16) CODEC(ZSTD(1)), `insert_hour` DateTime CODEC(Delta(4), ZSTD(1))) ENGINE = MergeTree PARTITION BY toStartOfInterval(timestamp, toIntervalDay(7), 'UTC') ORDER BY (tenant, id, timestamp) TTL toDateTime(timestamp) + toIntervalDay(row_ttl_days) SETTINGS index_granularity = 8192",
+      "ddl": "CREATE TABLE prometheus.tsdb_data\n(\n    `id` UUID,\n    `tenant` LowCardinality(String) CODEC(ZSTD(1)),\n    `timestamp` DateTime64(3) CODEC(Delta(8), ZSTD(1)),\n    `value` Float64 CODEC(ZSTD(1)),\n    `row_ttl_days` LowCardinality(UInt16) CODEC(ZSTD(1)),\n    `insert_hour` DateTime CODEC(Delta(4), ZSTD(1))\n)\nENGINE = MergeTree\nPARTITION BY toStartOfInterval(timestamp, toIntervalDay(7), 'UTC')\nORDER BY (tenant, id, timestamp)\nTTL toDateTime(timestamp) + toIntervalDay(row_ttl_days)\nSETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "tsdb_data_agg_15m",
+      "engine": "AggregatingMergeTree",
+      "partition_key": "toStartOfInterval(bucket, toIntervalDay(7), 'UTC')",
+      "sorting_key": "tenant, id, bucket",
+      "primary_key": "tenant, id, bucket",
+      "total_rows": 10369,
+      "total_bytes": 245600,
+      "create_table_query": "CREATE TABLE prometheus.tsdb_data_agg_15m (`id` UUID, `tenant` LowCardinality(String) CODEC(ZSTD(1)), `bucket` DateTime CODEC(Delta(4), ZSTD(1)), `min` SimpleAggregateFunction(min, Float64) CODEC(ZSTD(1)), `max` SimpleAggregateFunction(max, Float64) CODEC(ZSTD(1)), `sum` SimpleAggregateFunction(sum, Float64) CODEC(ZSTD(1)), `count` SimpleAggregateFunction(sum, UInt64) CODEC(ZSTD(1)), `last` AggregateFunction(argMin, Float64, UInt16) CODEC(ZSTD(1)), `row_ttl_days` SimpleAggregateFunction(max, UInt16) CODEC(ZSTD(1))) ENGINE = AggregatingMergeTree PARTITION BY toStartOfInterval(bucket, toIntervalDay(7), 'UTC') ORDER BY (tenant, id, bucket) TTL bucket + toIntervalDay(row_ttl_days) SETTINGS index_granularity = 8192",
+      "ddl": "CREATE TABLE prometheus.tsdb_data_agg_15m\n(\n    `id` UUID,\n    `tenant` LowCardinality(String) CODEC(ZSTD(1)),\n    `bucket` DateTime CODEC(Delta(4), ZSTD(1)),\n    `min` SimpleAggregateFunction(min, Float64) CODEC(ZSTD(1)),\n    `max` SimpleAggregateFunction(max, Float64) CODEC(ZSTD(1)),\n    `sum` SimpleAggregateFunction(sum, Float64) CODEC(ZSTD(1)),\n    `count` SimpleAggregateFunction(sum, UInt64) CODEC(ZSTD(1)),\n    `last` AggregateFunction(argMin, Float64, UInt16) CODEC(ZSTD(1)),\n    `row_ttl_days` SimpleAggregateFunction(max, UInt16) CODEC(ZSTD(1))\n)\nENGINE = AggregatingMergeTree\nPARTITION BY toStartOfInterval(bucket, toIntervalDay(7), 'UTC')\nORDER BY (tenant, id, bucket)\nTTL bucket + toIntervalDay(row_ttl_days)\nSETTINGS index_granularity = 8192"
+    },
+    {
+      "database": "prometheus",
+      "name": "tsdb_tags",
+      "engine": "AggregatingMergeTree",
+      "partition_key": "",
+      "sorting_key": "tenant, metric_name, id, tags",
+      "primary_key": "tenant, metric_name",
+      "total_rows": 10433,
+      "total_bytes": 359906,
+      "create_table_query": "CREATE TABLE prometheus.tsdb_tags (`id` UUID DEFAULT reinterpretAsUUID(sipHash128(metric_name, tenant, tags)), `metric_name` LowCardinality(String), `tenant` LowCardinality(String) CODEC(ZSTD(1)), `tags` Map(LowCardinality(String), String), `min_time` SimpleAggregateFunction(min, Nullable(DateTime64(3))), `max_time` SimpleAggregateFunction(max, Nullable(DateTime64(3))), `max_expiration` SimpleAggregateFunction(max, DateTime64(3))) ENGINE = AggregatingMergeTree PRIMARY KEY (tenant, metric_name) ORDER BY (tenant, metric_name, id, tags) TTL max_expiration SETTINGS index_granularity = 8192",
+      "ddl": "CREATE TABLE prometheus.tsdb_tags\n(\n    `id` UUID DEFAULT reinterpretAsUUID(sipHash128(metric_name, tenant, tags)),\n    `metric_name` LowCardinality(String),\n    `tenant` LowCardinality(String) CODEC(ZSTD(1)),\n    `tags` Map(LowCardinality(String), String),\n    `min_time` SimpleAggregateFunction(min, Nullable(DateTime64(3))),\n    `max_time` SimpleAggregateFunction(max, Nullable(DateTime64(3))),\n    `max_expiration` SimpleAggregateFunction(max, DateTime64(3))\n)\nENGINE = AggregatingMergeTree\nPRIMARY KEY (tenant, metric_name)\nORDER BY (tenant, metric_name, id, tags)\nTTL max_expiration\nSETTINGS index_granularity = 8192"
+    }
+  ],
+  "tsdb_data_storage": {
+    "parts": [
+      {
+        "partition": "2026-12-17 00:00:00",
+        "rows": 34967,
+        "bytes_on_disk": 278363,
+        "uncompressed_bytes": 1329091
+      }
+    ],
+    "total_rows": 34967,
+    "total_bytes_on_disk": 278363,
+    "total_uncompressed_bytes": 1329091,
+    "compression_ratio": 4.775
+  }
+}

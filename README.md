@@ -13,6 +13,7 @@ This repository proves that Prometheus v3.17.0 can use ClickHouse 26.8.70.13 as 
 | ClickHouse schema and retention | Live capture shows 7-day UTC partitions, `DateTime64(3)` timestamps, and `row_ttl_days=30`. | [clickhouse-schema.md](docs/evidence/clickhouse-schema.md) |
 | Static validation | 43 unit tests, shell syntax checks, `promtool` checks, Kustomize rendering, and `kubeconform` passed. | [validation.txt](docs/evidence/validation.txt) |
 | Clean-checkout replay | A clean export of the repository tree passed validation, 30/30 golden queries, 52/52 live checks, and 5/5 benchmark scenarios. | [fresh-clone-replay.md](docs/evidence/fresh-clone-replay.md) |
+| GitHub clone replay | A public clone of `https://github.com/zerosoul13/prometheus-clickhouse` passed validation, 30/30 golden queries, 52/52 live checks, and 5/5 benchmark scenarios. | [remote-clone-replay.md](docs/evidence/remote-clone-replay.md) |
 | Docker Compose | Implemented with the same pinned images; not live-tested in this build environment because Docker was unavailable. | [docker-compose.yml](compose/docker-compose.yml) |
 | Talos deployment | Implemented with Kustomize overlays and deploy/teardown scripts; statically validated, not live-tested in this build environment because Docker and `talosctl` were unavailable. | [talos-local overlay](infrastructure/overlays/talos-local/kustomization.yaml), [deploy.sh](scripts/deploy.sh) |
 

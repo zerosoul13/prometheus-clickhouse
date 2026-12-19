@@ -4,6 +4,8 @@ This page summarizes the evidence committed in this repository. All benchmark nu
 
 A second run from a clean export of the repository tree also passed all 5 benchmark scenarios with zero write, flush, WAL, and query errors, finishing at 7.64x cumulative `tsdb_data` compression. See [fresh-clone-replay.md](evidence/fresh-clone-replay.md) and [fresh-clone-bench-results.md](evidence/fresh-clone-bench-results.md).
 
+A third run from a public GitHub clone (`https://github.com/zerosoul13/prometheus-clickhouse`, commit `918dc2b`) passed the complete sequence from `make validate` through `make bench` and `make down`, finishing at 7.58x cumulative `tsdb_data` compression. See [remote-clone-replay.md](evidence/remote-clone-replay.md) and [remote-clone-bench-results.md](evidence/remote-clone-bench-results.md).
+
 ## Pass summary
 
 | Check | Result | Evidence |
@@ -14,6 +16,7 @@ A second run from a clean export of the repository tree also passed all 5 benchm
 | ClickHouse schema and retention | SquirrelDB created `tsdb_data`, `tsdb_tags`, and `tsdb_data_agg_15m`; `tsdb_data` uses 7-day UTC partitions and `row_ttl_days=30` | [clickhouse-schema.md](evidence/clickhouse-schema.md), [clickhouse-schema.sql](evidence/clickhouse-schema.sql) |
 | Static validation | 43 unit tests, shell syntax checks, promtool config checks, Kustomize rendering, and kubeconform validation passed | [validation.txt](evidence/validation.txt) |
 | Clean-checkout replay | Clean export of the repository tree passed validation, 30/30 golden cases, 52/52 live checks, and 5/5 benchmark scenarios | [fresh-clone-replay.md](evidence/fresh-clone-replay.md) |
+| GitHub clone replay | Public clone at commit `918dc2b` passed validation, 30/30 golden cases, 52/52 live checks, and 5/5 benchmark scenarios with 7.58x compression in 114.18s | [remote-clone-replay.md](evidence/remote-clone-replay.md), [remote-clone-bench-results.md](evidence/remote-clone-bench-results.md) |
 
 ## Benchmark summary
 
@@ -84,6 +87,7 @@ All five scenarios passed. The exact observed values and per-query breakdowns ar
 
 - The benchmark windows are 15 to 30 seconds. They are not a long-duration soak, capacity plan, or guarantee for larger series counts.
 - The host is a shared 16-logical-CPU WSL2 environment. Other host processes affect CPU and latency; the load average at collection was about 3.8 to 4.6.
+- The clean-checkout and GitHub clone replays ran on the same shared host and native stack, so they confirm reproducibility rather than independent capacity.
 - These results are from the native pinned-binary stack. Docker Compose and Talos deployment were implemented and statically validated, but not live-tested in the build environment because Docker and `talosctl` were unavailable.
 - The synthetic workload emits gauges, counters, and classic histograms. Native histograms, exemplars, staleness markers, out-of-order writes, and adapter high availability were not exercised.
 - The 30-day TTL is verified as configured in DDL and row metadata, not by waiting 30 days for expiration.
