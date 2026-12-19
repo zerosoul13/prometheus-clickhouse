@@ -1,5 +1,5 @@
 # Static validation evidence
-Generated: 2026-12-19T22:49:08Z
+Generated: 2026-12-19T22:54:01Z
 
 ## Tool versions
 - Python: Python 3.13.5
@@ -59,7 +59,7 @@ test_no_latest_tags_in_deployments (test_repo_integrity.VersionPinningTests.test
 test_versions_digests_are_complete_and_match_refs (test_repo_integrity.VersionPinningTests.test_versions_digests_are_complete_and_match_refs) ... ok
 
 ----------------------------------------------------------------------
-Ran 43 tests in 0.259s
+Ran 43 tests in 0.268s
 
 OK
 

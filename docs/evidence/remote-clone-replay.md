@@ -2,7 +2,7 @@
 
 On 2026-12-19, `https://github.com/zerosoul13/prometheus-clickhouse` was cloned into a clean directory at commit `918dc2b3cd271940aa1c07a38e87f0cce0ebf11a`. The full native sequence was replayed from that public clone. The native pinned-binary stack was used because Docker and `talosctl` were unavailable on the host.
 
-The cloned commit contained the code, manifests, dashboards, and tests verified below. The later commit that adds this replay record and its links changes documentation and evidence only.
+The cloned commit contained the code, manifests, dashboards, and tests verified below. Subsequent commits added this replay record and its links, and changed the downloader User-Agent in `scripts/bootstrap_native.py` so GitHub Actions can fetch the Grafana plugin; the stack behavior verified here was not changed.
 
 ## Commands replayed
 

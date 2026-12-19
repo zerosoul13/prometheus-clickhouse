@@ -41,7 +41,7 @@ def download(url: str, destination: Path, expected: str, algorithm: str) -> Path
         destination.unlink()
     partial = destination.with_suffix(destination.suffix + ".part")
     log(f"downloading {url}")
-    request = urllib.request.Request(url, headers={"User-Agent": "prometheus-clickhouse-bootstrap/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "metrics-backend-bootstrap/1.0"})
     with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as output:
         shutil.copyfileobj(response, output, length=1024 * 1024)
     actual = digest_file(partial, algorithm)
