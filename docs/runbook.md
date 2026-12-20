@@ -129,7 +129,7 @@ OVERLAY=cluster make deploy
 make verify
 ```
 
-`deploy.sh` will not create or modify a cluster when `KUBECONFIG` is set. The `cluster` overlay raises CPU and memory requests and limits while keeping the same configuration and pinned images ([infrastructure/overlays/cluster/kustomization.yaml](../infrastructure/overlays/cluster/kustomization.yaml)).
+When `KUBECONFIG` is set, `deploy.sh` does not create or manage the Talos cluster itself, but it does deploy to the existing cluster: it applies the namespace, Secret, and selected Kustomize overlay, then waits for the rollouts. The `cluster` overlay raises CPU and memory requests and limits while keeping the same configuration and pinned images ([infrastructure/overlays/cluster/kustomization.yaml](../infrastructure/overlays/cluster/kustomization.yaml)).
 
 ### Sizing
 
@@ -169,7 +169,7 @@ make k8s-down    # delete the deployed Kustomize overlay resources
 make talos-down  # destroy the talos-local cluster
 ```
 
-`make down` does not delete Kubernetes resources. If `.work/deploy-target` exists, it prints a reminder to run `make k8s-down`. `make talos-down` removes the `talos-local` cluster and deletes `.work/deploy-target` when the cluster is destroyed.
+`make down` does not delete Kubernetes resources. If `.work/deploy-target` exists and `kubectl` is available and can reach a cluster, it prints a reminder to run `make k8s-down`. `make talos-down` removes the `talos-local` cluster and deletes `.work/deploy-target` when the cluster is destroyed.
 
 ## Fresh-clone check
 

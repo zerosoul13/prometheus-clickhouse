@@ -4,7 +4,7 @@ This project puts ClickHouse behind Prometheus using the Prometheus remote write
 
 ## Components and ports
 
-All components use the versions and digest-pinned images recorded in [versions.json](../versions.json). Local native and Compose endpoints use the same ports; see [scripts/lib/common.py](../scripts/lib/common.py) for the single source of truth.
+All components use the versions and digest-pinned images recorded in [versions.json](../versions.json). Local native and Compose endpoints use the same ports; the native ports are defined in [scripts/lib/common.py](../scripts/lib/common.py), and [compose/docker-compose.yml](../compose/docker-compose.yml) maps the same values explicitly.
 
 | Component | Version | Local address | Role |
 | --- | --- | --- | --- |
